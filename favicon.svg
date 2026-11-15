@@ -1,3 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <text x="32" y="50" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-3" fill="#000000" text-anchor="middle">LD</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="224 224 632 632">
+  <style>
+    path { fill: #335c9c; }
+    @media (prefers-color-scheme: dark) { path { fill: #ffffff; } }
+  </style>
+  <!-- L -->
+  <path d="M234 414 H302 V555 Q302 609 356 609 H485 V665 H344 Q234 665 234 555 Z"/>
+  <!-- D (le contour intérieur est évidé grâce à evenodd) -->
+  <path fill-rule="evenodd" d="M539 414 H695 C795 414 846 465 846 540 C846 615 795 665 695 665 H539 Z M607 469 V610 H692 C752 610 778 588 778 540 C778 492 752 469 692 469 Z"/>
 </svg>
