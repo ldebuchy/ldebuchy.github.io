@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loïc Debuchy, élève ingénieur (maquette « Prochain départ »)</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .hero { padding: 7vh 0 8vh; }
+  .hero h1 { font-size: clamp(38px, 4.4vw, 68px); max-width: 19ch; margin-bottom: 20px; }
+  .hero .lede { max-width: 60ch; margin-bottom: 34px; }
+
+  /* Carte d'embarquement */
+  .ticket {
+    --tk-ink: #1A1B1F; --tk-muted: #6A6D75; --tk-band: #2340D9;
+    display: grid; grid-template-columns: minmax(0, 1fr) 250px; grid-template-rows: auto 1fr; background: var(--paper); color: var(--tk-ink);
+    border-radius: 18px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  .t-main { padding: 22px 34px 24px; }
+  .t-band { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding: 12px 34px; background: var(--tk-band); color: #fff; font-size: 15px; }
+  .t-band b { font-weight: 650; }
+  small { display: block; font-size: 12.5px; color: var(--tk-muted); margin-bottom: 2px; }
+  .t-route { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto; align-items: end; gap: 22px; margin-bottom: 24px; }
+  .t-from b { font: 700 40px/1 "Hanken Grotesk", sans-serif; letter-spacing: .02em; }
+  .t-path { position: relative; height: 40px; }
+  .t-path::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed #B9BCC6; }
+  .t-path svg { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; transform: translate(-50%, -50%); background: var(--paper); padding: 0 4px; box-sizing: content-box; }
+  .flap { display: flex; gap: 3px; }
+  .tile { position: relative; width: 31px; height: 44px; border-radius: 5px; background: #1B1C20; color: #F3F3EE; display: grid; place-items: center; font: 700 26px/1 "Hanken Grotesk", sans-serif; }
+  .tile::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, .55); }
+  .tile.flip { animation: flip .07s linear; }
+  @keyframes flip { 50% { transform: scaleY(.12); } }
+  .t-fields { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 14px 26px; border-top: 1px dashed #C9CBD2; padding-top: 18px; }
+  .t-fields b { font-size: 16px; font-weight: 650; }
+  .t-fields .ok { color: #1F7A4D; }
+  .t-stub { border-left: 2px dashed #C9CBD2; padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 10px; position: relative; }
+  .t-stub::before, .t-stub::after { content: ""; position: absolute; left: -15px; width: 28px; height: 28px; border-radius: 50%; background: var(--bg); transition: background-color .4s; }
+  .t-stub::before { display: none; } .t-stub::after { bottom: -14px; }
+  .t-stub b { font-size: 17px; font-weight: 650; }
+  .t-stub .btn { margin-top: auto; justify-content: center; border-color: var(--tk-ink); }
+  .t-stub .btn.primary { background: var(--tk-ink); color: #fff; }
+  .t-stub .btn.ghost { color: var(--tk-ink); }
+  .t-stub .btn.ghost:hover { background: var(--tk-ink); color: #fff; }
+  .barcode { width: 100%; height: 46px; }
+  .tz { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+
+  /* Panneau des départs */
+  .section { padding-top: 150px; }
+  .board { background: #121316; color: #ECECE7; border-radius: 18px; padding: 10px 0; overflow: hidden; }
+  .row { display: grid; grid-template-columns: 130px minmax(0, 1.1fr) minmax(0, 1.5fr) 170px; gap: 20px; align-items: center; padding: 16px 30px; border-bottom: 1px solid #24262B; }
+  .row:last-child { border-bottom: 0; }
+  .row.head { color: #8A8D95; font-size: 14px; padding-top: 12px; padding-bottom: 12px; }
+  .row .when { color: #B7BAC2; font-variant-numeric: tabular-nums; }
+  .row .dest { font: 600 22px/1.2 "Newsreader", serif; }
+  .row .role { color: #B7BAC2; font-size: 16px; }
+  .st { font-weight: 650; font-size: 15px; }
+  .st.board-now { color: #3FD17F; } .st.board-now::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 8px; vertical-align: 1px; animation: blink 1.2s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+  .st.cur { color: #F5B83D; } .st.done { color: #7E818A; }
+  .row.next { background: rgba(63, 209, 127, .07); }
+  .row.next .dest { color: #9EE6BD; }
+  .js .board .row:not(.head) { opacity: 0; transform: rotateX(-80deg); transform-origin: top; transition: opacity .3s, transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .js .board.in .row:not(.head) { opacity: 1; transform: none; }
+  .static .board .row:not(.head) { opacity: 1 !important; transform: none !important; }
+
+  /* Escales : projets */
+  .case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 72px; align-items: center; margin-bottom: 140px; }
+  .case:nth-of-type(even) .viz { order: -1; }
+  .case p { margin: 0 0 14px; }
+  .viz { min-height: 360px; display: flex; flex-direction: column; justify-content: center; }
+  .stamp {
+    position: absolute; z-index: 2; display: inline-block; padding: 8px 14px; border: 3px double var(--ink); border-radius: 10px;
+    color: var(--ink); font: 800 14px/1.15 "Hanken Grotesk", sans-serif; letter-spacing: .08em; text-transform: uppercase; text-align: center;
+    transform: rotate(var(--r, -8deg)); opacity: 0; mix-blend-mode: multiply;
+  }
+  [data-theme="dark"] .stamp { mix-blend-mode: normal; }
+  .in .stamp { animation: thump .45s cubic-bezier(.3, 1.6, .5, 1) forwards; animation-delay: var(--d, .5s); }
+  @keyframes thump { from { opacity: 0; transform: rotate(var(--r, -8deg)) scale(1.7); } to { opacity: .9; transform: rotate(var(--r, -8deg)) scale(1); } }
+  .static .stamp { opacity: .9; animation: none; }
+  .pair > div { position: relative; }
+
+  .about { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 72px; align-items: start; }
+  .about p { font-size: 20px; margin: 0 0 18px; }
+  .contact { padding: 160px 0 130px; }
+  .contact h2 { font-size: clamp(50px, 7.4vw, 110px); margin-bottom: 24px; }
+
+  @media (max-width: 900px) {
+    .ticket { grid-template-columns: 1fr; }
+    .t-main { padding: 18px 20px 20px; }
+    .t-band { padding: 10px 20px; }
+    .t-route { grid-template-columns: 1fr; gap: 10px; }
+    .t-path { display: none; }
+    .tile { width: 20px; height: 30px; font-size: 17px; border-radius: 3px; }
+    .flap { gap: 2px; }
+    .t-fields { grid-template-columns: 1fr 1fr; }
+    .t-stub { border-left: 0; border-top: 2px dashed #C9CBD2; }
+    .t-stub::before, .t-stub::after { display: none; }
+    .row { grid-template-columns: 1fr auto; grid-template-areas: "when st" "dest dest" "role role"; gap: 2px 14px; padding: 14px 18px; }
+    .row .when { grid-area: when; } .row .st { grid-area: st; } .row .dest { grid-area: dest; } .row .role { grid-area: role; }
+    .row.head { display: none; }
+    .case, .about { grid-template-columns: 1fr; gap: 34px; }
+    .case:nth-of-type(even) .viz { order: 0; }
+    .viz { min-height: 0; }
+    .case { margin-bottom: 100px; }
+    .section { padding-top: 110px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Loïc Debuchy</a>
+    <nav aria-label="Sections"><a href="#parcours">Parcours</a><a href="#projets">Projets</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></nav>
+    <a class="tool" href="#" title="Version anglaise (non branchée dans la maquette)">EN</a>
+    <button class="tool" id="theme" type="button">Sombre</button>
+    <a class="btn small primary" href="#" title="Non branché dans la maquette">CV</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="hello" id="hello">Bonjour, je suis Loïc.</p>
+      <h1>Je construis des logiciels utiles, <em>du besoin à la mise en production.</em></h1>
+      <p class="lede">Élève ingénieur en informatique et IA à l'ESIEE Paris, développeur full-stack en alternance chez Société Générale. Prochaine étape : un stage de fin d'études à l'étranger.</p>
+
+      <div class="ticket" id="ticket" role="group" aria-label="Carte d'embarquement">
+        <div class="t-band"><b>Carte d'embarquement</b><span>Stage de fin d'études</span></div>
+        <div class="t-main">
+          <div class="t-route">
+            <div class="t-from"><small>Départ</small><b>PARIS</b></div>
+            <div class="t-path" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#2340D9" d="M21 15.5v-2l-8-5V3.6a1.6 1.6 0 0 0-3.2 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.6-1 3.6 1v-1.5L13 18v-5z" transform="rotate(90 12 12)"/></svg></div>
+            <div class="t-to"><small>Destination</small><div class="flap" id="flap" aria-hidden="true"></div><span class="sr" id="dest-sr" style="position:absolute;left:-9999px"></span></div>
+          </div>
+          <div class="t-fields">
+            <div><small>Passager</small><b>Loïc Debuchy</b></div>
+            <div><small>Profil</small><b>Ingénieur informatique et IA</b></div>
+            <div><small>Départ</small><b>Mars 2027</b></div>
+            <div><small>Durée</small><b>2 à 6 mois</b></div>
+            <div><small>Statut</small><b class="ok">Embarquement possible</b></div>
+          </div>
+        </div>
+        <div class="t-stub">
+          <div><small>Destination</small><b id="stub-dest">Votre équipe ?</b></div>
+          <svg class="barcode" id="barcode" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <a class="btn small primary" href="#" title="Non branché dans la maquette">Télécharger mon CV</a>
+          <a class="btn small ghost" href="#contact">Me contacter</a>
+        </div>
+      </div>
+      <p class="tz" id="tz-note">La destination s'adapte à votre fuseau horaire. Rien n'est enregistré ni envoyé.</p>
+    </div>
+  </section>
+
+  <section class="section" id="parcours">
+    <div class="wrap">
+      <h2 class="reveal">Parcours</h2>
+      <p class="intro reveal">De Champollion à Société Générale, et la prochaine ligne reste à écrire.</p>
+      <div class="board reveal" id="board" role="table" aria-label="Parcours">
+        <div class="row head" role="row"><span role="columnheader">Quand</span><span role="columnheader">Destination</span><span role="columnheader">Rôle</span><span role="columnheader">Statut</span></div>
+        <div class="row next" role="row" style="transition-delay:.05s"><span class="when">Mars 2027</span><span class="dest" id="board-next">Votre équipe ?</span><span class="role">Stage de fin d'études, 2 à 6 mois, à l'étranger</span><span class="st board-now">Embarquement</span></div>
+        <div class="row" role="row" style="transition-delay:.15s"><span class="when">2024 à auj.</span><span class="dest">Société Générale</span><span class="role">Développeur full-stack en alternance</span><span class="st cur">En cours</span></div>
+        <div class="row" role="row" style="transition-delay:.25s"><span class="when">2024 à 2027</span><span class="dest">ESIEE Paris</span><span class="role">Diplôme d'ingénieur, informatique et IA</span><span class="st cur">En cours</span></div>
+        <div class="row" role="row" style="transition-delay:.35s"><span class="when">2023 et 2024</span><span class="dest">Cyclife, groupe EDF</span><span class="role">Stagiaire développeur</span><span class="st done">Terminé</span></div>
+        <div class="row" role="row" style="transition-delay:.45s"><span class="when">2022 à 2024</span><span class="dest">EPSI Paris</span><span class="role">BTS informatique, major de promotion</span><span class="st done">Terminé</span></div>
+        <div class="row" role="row" style="transition-delay:.55s"><span class="when">2021 à 2022</span><span class="dest">Université Champollion</span><span class="role">Première année de licence d'informatique</span><span class="st done">Terminé</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projets">
+    <div class="wrap">
+      <h2 class="reveal">Escales</h2>
+      <p class="intro reveal">L'essentiel de mon travail tourne à l'intérieur d'une banque : il y a peu à montrer à l'écran. Voici ce qu'il fait, et ce qu'il a changé.</p>
+
+      <article class="case">
+        <div class="reveal">
+          <p class="meta">Société Générale, en alternance depuis septembre 2024</p>
+          <h3>Au cœur de la sécurité de la banque en ligne</h3>
+          <p>Mon équipe gère les services qui vérifient que c'est bien vous quand vous faites une opération en ligne. J'y ai conçu seul, de l'interface jusqu'au serveur, une plateforme qui permet de tester plus de 100 de ces services. Les requêtes s'enregistrent et se partagent entre collègues ; son déploiement est en cours.</p>
+          <p class="result">J'ai aussi fait évoluer l'envoi des codes de sécurité, par SMS ou par appel vocal : ce changement est en production dans 4 applications qui servent 12 millions de clients hors de France.</p>
+          <details>
+            <summary>Comment ça marche, pour les développeurs</summary>
+            <ul>
+              <li>Plateforme de test de plus de 100 services de sécurité REST et SOAP, avec des jeux de requêtes enregistrables et partageables.</li>
+              <li>Intégration aux systèmes internes d'authentification (bibliothèques propriétaires) pour générer des jetons de test ; extraction des logs de chaque requête, filtrés parmi des millions d'événements par seconde.</li>
+              <li>Règles de choix du canal (SMS ou appel vocal) pour les codes d'authentification forte, dans 4 applications back-end.</li>
+              <li>Appel redondant repéré dans un flux de plusieurs milliers de requêtes par seconde : environ un tiers d'appels en moins vers le service visé (estimation).</li>
+            </ul>
+            <p class="stack">React, TypeScript, Redux-Saga, Java, Spring Boot, MongoDB, Docker, Kubernetes, Kibana</p>
+          </details>
+        </div>
+        <div class="viz pair reveal" aria-hidden="true">
+          <div><span class="big">100+</span><span class="stamp" style="--r:-9deg; right:0; top:6px">Conçu seul</span><br><span>services de sécurité couverts par la plateforme</span></div>
+          <div><span class="big">12 M</span><span class="stamp" style="--r:7deg; right:0; top:10px; --d:.9s">En production</span><br><span>clients servis par les 4 applications modifiées</span></div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="reveal">
+          <p class="meta">Cyclife, groupe EDF, stages en 2023 et 2024</p>
+          <h3>Visiter une centrale nucléaire depuis son bureau</h3>
+          <p>J'ai développé une application de visite virtuelle de centrales nucléaires, sur le principe de Street View : on avance pas à pas et on regarde autour de soi, sans se déplacer sur le site.</p>
+          <p class="result">Elle s'appuie sur plusieurs téraoctets de scans 3D bruts.</p>
+          <details>
+            <summary>Comment ça marche, pour les développeurs</summary>
+            <ul><li>Application de bureau Electron.js pour des visites virtuelles façon Street View.</li><li>Traitement de plusieurs téraoctets de scans 3D bruts.</li></ul>
+            <p class="stack">Electron.js, JavaScript</p>
+          </details>
+        </div>
+        <div class="viz reveal" aria-hidden="true">
+          <div class="pano" id="pano"><svg class="strip"></svg><div class="frame"><span>votre point de vue</span></div></div>
+          <p class="cap">Des téraoctets de scans, transformés en une visite où l'on avance d'un clic.</p>
+          <span class="stamp" style="--r:-6deg; right:28px; top:22px">Plusieurs To de scans</span>
+          <span class="illus">Illustration</span>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="reveal">
+          <p class="meta">Projet à trois, depuis novembre 2026</p>
+          <h3>Un maître du jeu IA qui tourne en local et n'invente rien</h3>
+          <p>À trois, nous construisons un maître du jeu animé par un modèle de langage qui tourne sur une seule machine. Un moteur de jeu valide chacune de ses actions, et un seuil de confiance l'empêche d'inventer des réponses.</p>
+          <p class="result">Ma partie : la recherche dans les documents du jeu, le suivi de chaque tour et les tests.</p>
+          <details>
+            <summary>Comment ça marche, pour les développeurs</summary>
+            <ul>
+              <li>Orchestration maison sur l'API Ollama (Qwen 3.5), sans framework : 13 outils appelés par tool calling, résultats JSON normalisés.</li>
+              <li>État du jeu tenu par un moteur qui valide chaque action.</li>
+              <li>RAG hors ligne comparant BM25 et embeddings, seuil anti-hallucination, documents obsolètes signalés.</li>
+              <li>Traces JSONL à chaque tour et 11 scénarios de test rejouables.</li>
+            </ul>
+            <p class="stack">Python, Ollama, Qwen 3.5, RAG</p>
+          </details>
+        </div>
+        <div class="viz reveal" aria-hidden="true">
+          <div class="stats">
+            <div class="stat"><b>13</b><span>outils que l'agent sait utiliser</span></div>
+            <div class="stat"><b>11</b><span>scénarios de test, rejouables à tout moment</span></div>
+            <div class="stat"><b>1</b><span>seule machine : tout tourne en local</span></div>
+          </div>
+          <span class="stamp" style="--r:8deg; right:30px; bottom:30px">100 % local</span>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="reveal">
+          <p class="meta">Projet ESIEE Paris, janvier 2025</p>
+          <h3>Quirinus, un robot sentinelle programmé en assembleur</h3>
+          <p>J'ai conçu Quirinus de bout en bout : l'idée, la logique et le matériel ajouté. Il mesure la pièce, patrouille et marque les intrus au stylo.</p>
+          <p class="result">Tout est écrit en assembleur ARM, sans aucune bibliothèque.</p>
+        </div>
+        <figure class="viz photo reveal" style="margin:0; min-height:0">
+          <div class="frame-img"><img src="assets/quirinus.jpg" width="900" height="767" alt="Quirinus : une carte électronique ronde et verte qui porte une batterie avec un visage dessiné sur papier, et un stylo fixé sur le côté."></div>
+          <span class="stamp" style="--r:6deg; right:22px; top:22px; background:#fff; mix-blend-mode:normal">Assembleur ARM,<br>zéro bibliothèque</span>
+        </figure>
+      </article>
+
+      <div class="duo">
+        <div class="mini reveal" style="position:relative">
+          <div class="big">1 semaine</div>
+          <h3>Nicechat, une messagerie construite seul</h3>
+          <p>Espaces de travail, salons, liens d'invitation et messages quasi instantanés, déployés automatiquement sur un serveur.</p>
+          <span class="stamp" style="--r:9deg; right:26px; top:26px">En solo</span>
+        </div>
+        <div class="mini reveal" style="position:relative">
+          <div class="big">100 %</div>
+          <h3>Responsable comptable à la Junior ESIEE</h3>
+          <p>Je tiens les comptes de notre junior-entreprise. J'ai fait passer la facturation à la facture électronique et formé l'équipe. Résultat à l'audit financier national : 100 %.</p>
+          <span class="stamp" style="--r:-8deg; right:26px; top:30px">Audit national</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vision" id="vision">
+    <div class="stick"><div class="wrap"><p id="vision-text">Le code n'est qu'un outil. Ce qui m'intéresse, c'est le produit : partir d'un vrai besoin, construire pour ceux qui s'en servent, et voir loin.</p></div></div>
+  </section>
+
+  <section class="section" id="apropos">
+    <div class="wrap about">
+      <div class="portrait reveal">Photo de Loïc<br>(à prévoir)</div>
+      <div class="reveal">
+        <h2>À propos</h2>
+        <p>Je suis élève ingénieur en informatique et IA à l'ESIEE Paris, et développeur en alternance chez Société Générale depuis 2024. Avant cela, j'ai obtenu mon BTS informatique à l'EPSI Paris, major de promotion.</p>
+        <p>La technique ne m'intéresse pas pour elle-même : j'aime comprendre à quoi sert un produit, pour qui, et comment il peut grandir. C'est aussi pour ça que je tiens les comptes de la Junior ESIEE et que je suis les marchés financiers. Le reste du temps, je joue du piano et du violoncelle.</p>
+        <dl class="facts">
+          <dt>Basé à</dt><dd>Paris, France</dd>
+          <dt>Langues</dt><dd>Français (langue maternelle), anglais (B1, TOEIC en mars 2027)</dd>
+          <dt>Je cherche</dt><dd>Un stage de fin d'études à l'étranger, de 2 à 6 mois, entre mars et septembre 2027</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 class="reveal" id="contact-title">Parlons de votre équipe.</h2>
+      <p class="intro reveal">Un stage, une question sur mon travail, ou simplement pour échanger : le plus rapide, c'est l'e-mail.</p>
+      <div class="mail reveal">
+        <a class="addr" href="mailto:ldebuchy.work@gmail.com">ldebuchy.work@gmail.com</a>
+        <button class="btn small ghost" id="copy" type="button">Copier</button>
+      </div>
+      <div class="ctas reveal">
+        <a class="btn primary" href="#" title="Non branché dans la maquette">Télécharger mon CV</a>
+        <span class="links"><a href="https://www.linkedin.com/in/loicdebuchy">LinkedIn</a><a href="https://github.com/ldebuchy">GitHub</a></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Loïc Debuchy</span><span>Maquette jetable : textes à relire avec Loïc</span></div></footer>
+
+<script src="assets/base.js"></script>
+<script>
+(() => {
+  const { reduced, company, params } = Base;
+  Base.theme(document.getElementById('theme'));
+  Base.header();
+  Base.reveal(0.15);
+  Base.copy(document.getElementById('copy'), 'ldebuchy.work@gmail.com');
+  Base.vision(document.getElementById('vision'), document.getElementById('vision-text'));
+  Base.pano(document.getElementById('pano'));
+
+  /* Destination finale : l'entreprise (?for=), sinon la ville du fuseau horaire si elle est hors de France, sinon « votre équipe ». */
+  const FR = { London: 'Londres', Brussels: 'Bruxelles', Montreal: 'Montréal', Vienna: 'Vienne', Lisbon: 'Lisbonne', Copenhagen: 'Copenhague', Warsaw: 'Varsovie', Singapore: 'Singapour', Athens: 'Athènes', Zurich: 'Zurich', Geneva: 'Genève', Munich: 'Munich', Rome: 'Rome', Madrid: 'Madrid', Berlin: 'Berlin', Amsterdam: 'Amsterdam', Dublin: 'Dublin', Stockholm: 'Stockholm', Oslo: 'Oslo', Helsinki: 'Helsinki', Prague: 'Prague', Tokyo: 'Tokyo', Seoul: 'Séoul', Sydney: 'Sydney', Toronto: 'Toronto', New_York: 'New York', Los_Angeles: 'Los Angeles', Chicago: 'Chicago', Shanghai: 'Shanghai', Hong_Kong: 'Hong Kong', Dubai: 'Dubaï', Luxembourg: 'Luxembourg' };
+  const tz = params.get('tz') || Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  const key = tz.split('/').pop();
+  const city = (!tz.startsWith('Europe/Paris') && key && /^[A-Za-z_]+$/.test(key)) ? (FR[key] || key.replace(/_/g, ' ')) : '';
+  const finalText = company ? company : city ? city : 'Votre équipe ?';
+  const stubText = company ? `${company} ?` : city ? `Votre équipe, à ${city} ?` : 'Votre équipe ?';
+  document.getElementById('stub-dest').textContent = stubText;
+  document.getElementById('dest-sr').textContent = finalText;
+  if (company) {
+    document.getElementById('hello').textContent = `Bonjour, équipe ${company}. Je suis Loïc.`;
+    document.getElementById('board-next').textContent = `${company} ?`;
+    document.getElementById('contact-title').textContent = `Parlons de ${company}.`;
+  }
+  if (!company && !city) document.getElementById('tz-note').hidden = true;
+
+  /* Volets du panneau d'affichage */
+  const N = Math.max(finalText.length, 9);
+  const norm = (s) => s.toUpperCase().slice(0, N).padEnd(N, ' ');
+  const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÉÈ';
+  const flap = document.getElementById('flap');
+  const tiles = Array.from({ length: N }, () => { const t = document.createElement('span'); t.className = 'tile'; flap.append(t); return t; });
+  const set = (t, c) => { if (t.textContent === c) return; t.textContent = c; t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip'); };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function show(text, spin) {
+    const target = norm(text);
+    await Promise.all(tiles.map(async (t, i) => {
+      if (spin) for (let k = 0; k < 3 + (i % 5); k++) { set(t, CHARS[(Math.random() * CHARS.length) | 0]); await wait(55); }
+      set(t, target[i]);
+    }));
+  }
+
+  (async () => {
+    if (reduced) { tiles.forEach((t, i) => { t.textContent = norm(finalText)[i]; }); return; }
+    await wait(500);
+    for (const c of ['Londres', 'Montréal', 'Singapour', 'Berlin']) { await show(c, true); await wait(650); }
+    await show(finalText, true);
+  })();
+
+  /* Code-barres décoratif, tiré du nom */
+  (function barcode() {
+    const svg = document.getElementById('barcode');
+    let x = 0, s = '';
+    const seed = 'LOICDEBUCHY2027';
+    for (let i = 0; x < 196; i++) {
+      const c = seed.charCodeAt(i % seed.length) * (i + 7);
+      const w = 1 + (c % 3), gap = 1 + ((c >> 2) % 3);
+      s += `<rect x="${x}" y="0" width="${w}" height="46" fill="#1A1B1F"/>`; x += w + gap;
+    }
+    svg.setAttribute('viewBox', `0 0 ${x} 46`); svg.innerHTML = s;
+  })();
+})();
+</script>
+</body>
+</html>

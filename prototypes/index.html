@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquettes jetables du portfolio</title>
+<style>
+  body { margin: 0; padding: 48px 24px; font: 17px/1.6 system-ui, sans-serif; color: #1d2733; background: #f4f5f2; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  .intro { color: #4a5563; margin: 0 0 32px; }
+  .mockups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 36px; }
+  .mockups a { display: block; padding: 20px; border: 2px solid #1d2733; color: inherit; text-decoration: none; background: #fff; }
+  .mockups a:hover { background: #1d2733; color: #fff; }
+  .mockups strong { display: block; font-size: 20px; margin-bottom: 4px; }
+  h2 { font-size: 19px; margin: 28px 0 8px; }
+  li { margin: 6px 0; }
+  code { background: #e6e8e3; padding: 1px 5px; }
+  @media (max-width: 720px) { .mockups { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Maquettes jetables du portfolio</h1>
+  <p class="intro">La Vitrine est la maquette retenue : un portfolio classique et soigné. La carte d'embarquement de « Prochain départ » y est cachée en easter egg. Les deux autres restent pour mémoire. Le site final sera reconstruit proprement avec Astro.</p>
+  <div class="mockups">
+    <a href="vitrine.html"><strong>Vitrine (retenue)</strong>Accroche, logos, projets, vision, à propos, contact. Et une carte d'embarquement cachée.</a>
+    <a href="cv.html"><strong>A. Le CV qui se déplie</strong>Archive : écartée pour la maintenance.</a>
+    <a href="depart.html"><strong>C. Prochain départ</strong>Archive : seule la carte d'embarquement est reprise.</a>
+  </div>
+
+  <h2>Quoi tester dans la Vitrine</h2>
+  <ul>
+    <li>Le bandeau « Expérience et formation » : logos en gris, en couleur au survol. Le logotype de Cyclife est provisoire.</li>
+    <li>L'easter egg : clique sur le petit avion à droite du pied de page, ou tape « voyage » n'importe où sur la page. La carte d'embarquement s'ouvre et sa destination défile en volets.</li>
+    <li>Les illustrations du maître du jeu IA et de Quirinus (le robot fait sa ronde).</li>
+    <li>Le bouton « Sombre » ou « Clair » en haut à droite, les volets « Comment ça marche, pour les développeurs », et le test sur téléphone.</li>
+  </ul>
+
+  <h2>Paramètres utiles</h2>
+  <ul>
+    <li><code>vitrine.html?for=Acme</code> : version personnalisée pour une entreprise (« Bonjour, équipe Acme », et destination « ACME » sur la carte).</li>
+    <li><code>vitrine.html?tz=Europe/London</code> : simule un visiteur à Londres ; la destination devient « Londres ». Depuis Paris, elle reste « Votre équipe ? ».</li>
+    <li><code>vitrine.html?egg=1</code> : ouvre directement la carte d'embarquement.</li>
+    <li><code>?theme=dark</code> ou <code>?theme=light</code> : force le thème.</li>
+    <li><code>?static=1</code> : tout s'affiche terminé, comme pour une personne qui a demandé à réduire les animations.</li>
+  </ul>
+
+  <h2>Ce qui est simplifié</h2>
+  <ul>
+    <li>Les boutons CV et le passage en anglais ne sont pas branchés .</li>
+    <li>Le logo de Cyclife est une petite image (127 × 45 pixels) tirée d'une présentation officielle de Cyclife : à remplacer par une version nette.</li>
+    <li>HSBC figure dans les logos à ta demande, mais n'est raconté nulle part : dis-moi à quoi il correspond.</li>
+    <li>Les textes viennent du CV, mais ce sont des brouillons à relire ensemble, en particulier la phrase de vision et le paragraphe « À propos ».</li>
+    <li>L'illustration de Cyclife est un dessin, pas une capture de l'application.</li>
+  </ul>
+</main>
+</body>
+</html>
