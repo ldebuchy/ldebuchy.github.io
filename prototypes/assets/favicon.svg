@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="222 221.5 636 636">
+  <!-- « LD » centré dans le cadre -->
+  <g fill="#000000">
+    <!-- L -->
+    <path d="M234 414 H306 V539 Q306 593 360 593 H485 V665 H344 Q234 665 234 555 Z"/>
+    <!-- D (le contour intérieur est évidé grâce à evenodd) — traits de 72 -->
+    <path fill-rule="evenodd" d="M539 414 H695 C795 414 846 465 846 540 C846 615 795 665 695 665 H539 Z M611 486 V593 H692 C748 593 774 573 774 540 C774 507 748 486 692 486 Z"/>
+  </g>
+</svg>

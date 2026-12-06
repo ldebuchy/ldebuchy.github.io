@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maquettes jetables du portfolio</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
   body { margin: 0; padding: 48px 24px; font: 17px/1.6 system-ui, sans-serif; color: #1d2733; background: #f4f5f2; }
   main { max-width: 760px; margin: 0 auto; }
@@ -22,25 +23,25 @@
 <body>
 <main>
   <h1>Maquettes jetables du portfolio</h1>
-  <p class="intro">La Vitrine est la maquette retenue : un portfolio classique et soigné. La carte d'embarquement de « Prochain départ » y est cachée en easter egg. Les deux autres restent pour mémoire. Le site final sera reconstruit proprement avec Astro.</p>
+  <p class="intro">La Vitrine est la maquette retenue : un portfolio classique et soigné. Une carte d'embarquement y est cachée en easter egg. Le site final sera reconstruit proprement avec Astro.</p>
   <div class="mockups">
-    <a href="vitrine.html"><strong>Vitrine (retenue)</strong>Accroche, logos, projets, vision, à propos, contact. Et une carte d'embarquement cachée.</a>
-    <a href="cv.html"><strong>A. Le CV qui se déplie</strong>Archive : écartée pour la maintenance.</a>
-    <a href="depart.html"><strong>C. Prochain départ</strong>Archive : seule la carte d'embarquement est reprise.</a>
+    <a href="vitrine.html"><strong>Vitrine (retenue)</strong>Accroche, logos, vision, projets, parcours, contact. Et une carte d'embarquement cachée.</a>
   </div>
 
   <h2>Quoi tester dans la Vitrine</h2>
   <ul>
-    <li>Le bandeau « Expérience et formation » : logos en gris, en couleur au survol. Le logotype de Cyclife est provisoire.</li>
+    <li>Le bandeau « Expérience et formation » : logos en gris, en couleur au survol. Société Générale avec le logo du groupe, Alten avec son emblème. deLACHAISE Immobilier en texte à empattements, en attendant le logo officiel.</li>
     <li>L'easter egg : clique sur le petit avion à droite du pied de page, ou tape « voyage » n'importe où sur la page. La carte d'embarquement s'ouvre et sa destination défile en volets.</li>
-    <li>Les illustrations du maître du jeu IA et de Quirinus (le robot fait sa ronde).</li>
+    <li>Société Générale, deux missions séparées. D'abord ma plateforme pour les développeurs : un schéma (sans interface) qui relie les développeurs à plus de 100 services, puis envoie de temps en temps un appel vers l'un d'eux. Ensuite le moment signature, le bon canal : fais défiler doucement. Un client confirme un virement, les services de sécurité vérifient, le code part par SMS, puis le virement est validé et le compteur monte à 12 M. Remonte : tout repart en arrière.</li>
+    <li>Cyclife : un nuage de points 3D de centrale se numérise autour de la station du scanner, puis la vue oscille lentement. Glisse l'image pour tourner autour.</li>
+    <li>Pas de section « À propos » : la frise « Parcours » (2022 à 2027, « Votre équipe ? ») mène droit au contact. Les technologies sont dans la liste après les projets, les centres d'intérêt sous « Hors du code », les langues dans le contact.</li>
+    <li>Quirinus : la vidéo de son README tourne quand elle est visible.</li>
     <li>Le bouton « Sombre » ou « Clair » en haut à droite, les volets « Comment ça marche, pour les développeurs », et le test sur téléphone.</li>
   </ul>
 
   <h2>Paramètres utiles</h2>
   <ul>
-    <li><code>vitrine.html?for=Acme</code> : version personnalisée pour une entreprise (« Bonjour, équipe Acme », et destination « ACME » sur la carte).</li>
-    <li><code>vitrine.html?tz=Europe/London</code> : simule un visiteur à Londres ; la destination devient « Londres ». Depuis Paris, elle reste « Votre équipe ? ».</li>
+    <li><code>vitrine.html?tz=Europe/London</code> : simule un visiteur à Londres : la destination devient « Londres ». Depuis Paris, elle reste « Votre équipe ? ».</li>
     <li><code>vitrine.html?egg=1</code> : ouvre directement la carte d'embarquement.</li>
     <li><code>?theme=dark</code> ou <code>?theme=light</code> : force le thème.</li>
     <li><code>?static=1</code> : tout s'affiche terminé, comme pour une personne qui a demandé à réduire les animations.</li>
@@ -48,11 +49,12 @@
 
   <h2>Ce qui est simplifié</h2>
   <ul>
-    <li>Les boutons CV et le passage en anglais ne sont pas branchés .</li>
+    <li>Les boutons CV et le passage en anglais ne sont pas branchés.</li>
     <li>Le logo de Cyclife est une petite image (127 × 45 pixels) tirée d'une présentation officielle de Cyclife : à remplacer par une version nette.</li>
-    <li>HSBC figure dans les logos à ta demande, mais n'est raconté nulle part : dis-moi à quoi il correspond.</li>
-    <li>Les textes viennent du CV, mais ce sont des brouillons à relire ensemble, en particulier la phrase de vision et le paragraphe « À propos ».</li>
-    <li>L'illustration de Cyclife est un dessin, pas une capture de l'application.</li>
+    <li>HSBC et Alten figurent dans les logos à ta demande, mais ne sont racontés nulle part : dis-moi à quoi ils correspondent.</li>
+    <li>Les textes viennent du CV, mais ce sont des brouillons à relire ensemble, en particulier la phrase de vision.</li>
+    <li>Le nuage de points de Cyclife est généré par le navigateur (une salle de réacteur inventée), pas un vrai scan : rien de confidentiel n'est montré.</li>
+    <li>deLACHAISE Immobilier : logo et orthographe exacte à confirmer (j'ai trouvé « de LACHAISE Immobilier », Paris 5e).</li>
   </ul>
 </main>
 </body>

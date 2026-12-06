@@ -1,4 +1,4 @@
-/* Base commune des maquettes « Le CV qui se déplie » et « Prochain départ ». */
+/* Base de la maquette Vitrine. */
 @font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
 @font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-opsz-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -9,8 +9,8 @@
   --paper: #FFFFFF; --paper-text: #1A1B1F; --shadow: 0 30px 60px -28px rgba(20, 22, 30, .28), 0 2px 6px rgba(20, 22, 30, .06);
 }
 [data-theme="dark"] {
-  --bg: #0E0F11; --surface: #17181B; --text: #ECECE7; --muted: #9B9DA4; --faint: #3A3C42;
-  --line: #26282C; --ink: #8EA3FF; --ink-soft: rgba(142, 163, 255, .14); --ok: #3FB27A; --chip: #1F2024;
+  --bg: #18191D; --surface: #212227; --text: #ECECE7; --muted: #A0A2A9; --faint: #464850;
+  --line: #303238; --ink: #8EA3FF; --ink-soft: rgba(142, 163, 255, .14); --ok: #3FB27A; --chip: #27282E;
   --paper: #F4F3EE; --paper-text: #1A1B1F; --shadow: 0 30px 70px -20px rgba(0, 0, 0, .7);
 }
 * { box-sizing: border-box; }
@@ -84,11 +84,6 @@ details li { margin: 6px 0; }
 .stat b { font-family: "Newsreader", serif; font-weight: 420; font-size: 66px; line-height: .9; letter-spacing: -0.03em; justify-self: start; }
 .stat > span, .pair span:not(.big) { color: var(--muted); font-size: 16px; }
 
-.pano { position: relative; height: 190px; border-radius: 14px; overflow: hidden; background: var(--chip); border: 1px solid var(--line); margin-bottom: 22px; }
-.pano svg.strip { position: absolute; left: 0; top: 0; height: 100%; width: auto; animation: pan 22s ease-in-out infinite alternate; }
-@keyframes pan { from { transform: translateX(0); } to { transform: translateX(calc(-100% + var(--pano-w, 480px))); } }
-.pano .frame { position: absolute; inset: 22px 28%; border: 2.5px solid var(--ink); border-radius: 10px; }
-.pano .frame span { position: absolute; top: -29px; left: -2px; font-family: "Newsreader", serif; font-style: italic; color: var(--ink); font-size: 17px; white-space: nowrap; }
 .strip line, .strip rect, .strip circle, .strip path { stroke: var(--muted); stroke-width: 1.6; fill: none; }
 
 .photo { padding: 0; background: none; }
@@ -133,7 +128,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
 .js .reveal.in { opacity: 1; transform: none; }
 .static .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 .static .pen { stroke-dashoffset: 0; transition: none; }
-.static .pano svg.strip, .static .dot { animation: none; }
+.static .dot { animation: none; }
 .static .lab { transition: none; }
 
 @media (max-width: 860px) {

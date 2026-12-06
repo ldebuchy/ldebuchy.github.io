@@ -6,6 +6,9 @@
 <title>Loïc Debuchy, élève ingénieur (maquette Vitrine)</title>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="assets/base.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<!-- Maquette seulement : en attendant le logo officiel de deLACHAISE Immobilier -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&text=deLACHISEImobilerIMOBR&display=swap">
 <style>
   /* Accroche */
   .hero { padding: 11vh 0 12vh; }
@@ -13,14 +16,22 @@
 
   /* Bandeau de logos */
   .trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 30px 0; }
-  .trust .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 60px; }
+  .trust .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 56px; }
   .trust p { margin: 0; color: var(--muted); font-size: 15px; }
-  .logos { display: flex; flex-wrap: wrap; align-items: center; gap: 26px 60px; list-style: none; margin: 0; padding: 0; }
+  .logos { display: flex; flex-wrap: wrap; align-items: center; gap: 26px 52px; list-style: none; margin: 0; padding: 0; }
   .logos img { display: block; height: 30px; width: auto; filter: grayscale(1); opacity: .75; transition: filter .3s, opacity .3s; }
   .logos li:hover img { filter: none; opacity: 1; }
   .logos .tall img { height: 40px; }
+  .logos .xl img { height: 54px; margin: -12px 0; }
   [data-theme="dark"] .logos img { filter: grayscale(1) invert(1) brightness(1.4); }
   [data-theme="dark"] .logos li:hover img { filter: grayscale(1) invert(1) brightness(1.8); }
+  .wordmark { display: block; font: 700 21px/1 "Hanken Grotesk", sans-serif; letter-spacing: -0.01em; color: var(--muted); white-space: nowrap; }
+  .serif-mark { font: 500 23px/1 "Cormorant Garamond", "Newsreader", serif; letter-spacing: .05em; }
+  .serif-mark small { font-weight: 600; font-size: 10px; letter-spacing: .34em; margin-top: 5px; text-align: center; }
+  .wordmark small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin-top: 4px; }
+
+  /* Vision : un seul écran de défilement */
+  .vision { height: 150vh; }
 
   /* Projets */
   section.block { padding-top: 150px; }
@@ -28,8 +39,6 @@
   .case:nth-of-type(even) .viz { order: -1; }
   .case p { margin: 0 0 16px; }
   .case .viz { min-height: 380px; display: flex; flex-direction: column; justify-content: center; }
-  .case .viz.pair { display: grid; align-content: center; }
-  .pair .big { display: inline-block; white-space: nowrap; }
 
   /* Illustrations à plat */
   .ill { display: block; width: 100%; height: auto; margin-bottom: 18px; overflow: visible; }
@@ -37,15 +46,120 @@
   .ill .fl { fill: var(--chip); }
   .ill .ac { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
   .ill .acf { fill: var(--ink); }
-  .ill .soft { fill: none; stroke: var(--faint); stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; }
-  .ill .ok { fill: color-mix(in srgb, var(--ok) 22%, var(--chip)); }
+  .ill .bar { fill: var(--faint); }
   .ill text { font: italic 400 17px "Newsreader", serif; fill: var(--ink); }
   .ill .say { font: 500 15px "Hanken Grotesk", sans-serif; fill: var(--text); font-style: normal; }
-  .ill .bar { fill: var(--faint); }
+  .ill .small { font: 500 13px "Hanken Grotesk", sans-serif; fill: var(--muted); font-style: normal; }
+  .ill .num { font: 420 50px "Newsreader", serif; fill: var(--text); font-style: normal; letter-spacing: -0.02em; transition: fill .3s; }
+  .ill .num.idle { fill: var(--faint); }
+  .ill .lab { font: 400 16px "Hanken Grotesk", sans-serif; fill: var(--muted); font-style: normal; }
 
-  /* À propos, sans photo */
-  .about { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 72px; align-items: start; }
-  .about p { margin: 0 0 18px; font-size: 20px; }
+  /* Société Générale : une opération sécurisée de bout en bout, au rythme du défilement */
+  .case.wide { display: block; }
+  .wide-text, .case.wide details { max-width: 780px; }
+  .scrolly { height: 300vh; margin: 10px 0 30px; }
+  .scrolly .stage { position: sticky; top: 68px; height: calc(100vh - 68px); display: grid; align-content: center; }
+  .sg-track { position: relative; height: 2px; background: var(--line); }
+  #sg-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ink); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; list-style: none; margin: 0 0 18px; padding: 12px 0 0; counter-reset: step; }
+  .steps li { font-size: 14.5px; color: var(--faint); transition: color .3s; }
+  .steps li::before { counter-increment: step; content: "0" counter(step); display: block; font: 420 22px/1.2 "Newsreader", serif; }
+  .steps li.done { color: var(--muted); }
+  .steps li.on { color: var(--text); }
+  .steps li.on::before { color: var(--ink); }
+  .sgx { margin: 0; max-height: calc(100vh - 240px); }
+  .sg-cap { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+  /* Deux missions, chacune avec son schéma */
+  .mission h4 { font: 480 clamp(24px, 2.2vw, 30px)/1.2 "Newsreader", serif; letter-spacing: -0.01em; margin: 70px 0 14px; }
+  .pf-fig { margin: 34px 0 0; }
+  .pfx { max-height: none; }
+  .pfx .pp { fill: none; stroke: var(--muted); stroke-width: 2.2; stroke-linecap: round; }
+  .pfx .pnode { fill: var(--chip); stroke: var(--faint); stroke-width: 2.5; transition: stroke .4s, fill .4s; }
+  .pfx .pnode.on { stroke: var(--ink); fill: color-mix(in srgb, var(--ink) 7%, var(--chip)); }
+  .pfx .pglyph { fill: none; stroke: var(--faint); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s; }
+  .pfx .pglyph.on { stroke: var(--ink); }
+  .pfx .rl { font: 500 14px "Hanken Grotesk", sans-serif; fill: var(--faint); font-style: normal; transition: fill .3s; }
+  .pfx .rl.on { fill: var(--text); }
+  .pfx .pm { fill: var(--chip); stroke: var(--faint); stroke-width: 1.6; transition: fill .3s, stroke .3s; }
+  .pfx .pm.on { fill: var(--ink); stroke: var(--ink); }
+  .pfx .sq { fill: var(--faint); opacity: .45; transition: fill .3s, opacity .3s; }
+  .pfx .sq.on { fill: var(--ok); opacity: 1; }
+  .pfx .sq.hit { fill: var(--ink); }
+  .sgx .trail { fill: none; stroke: var(--faint); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+  .sgx .litp { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .sgx .eg { stroke: var(--line); stroke-width: 1.5; transition: stroke .3s; }
+  .sgx .eg.on { stroke: var(--ok); }
+  .sgx .nd { fill: var(--chip); stroke: var(--faint); stroke-width: 2; transition: fill .25s, stroke .25s; }
+  .sgx .nd.on { fill: var(--ok); stroke: var(--ok); }
+  .sgx .lock { fill: none; stroke: var(--faint); stroke-width: 2.2; stroke-linecap: round; transition: stroke .25s; }
+  .sgx .lock.on { stroke: #fff; }
+  .sgx .pk { fill: var(--ink); }
+  .sgx .halo { fill: var(--ink); opacity: .16; }
+  .sgx .scr-g { transition: opacity .35s; }
+  .sgx .btnr { fill: var(--faint); transition: fill .2s; }
+  .sgx .btnr.pressed { fill: var(--ink); }
+  .sgx .btnt { font: 600 14px "Hanken Grotesk", sans-serif; fill: #fff; font-style: normal; }
+  .sgx .amt { font: 420 34px "Newsreader", serif; fill: var(--text); font-style: normal; }
+  .sgx .dg { fill: var(--surface); stroke: var(--line); }
+  .sgx .dgt { font: 700 17px "Hanken Grotesk", sans-serif; fill: var(--text); font-style: normal; }
+  .sgx .okc { fill: var(--ok); }
+  .sgx .ic { fill: var(--chip); stroke: var(--faint); stroke-width: 2; transition: stroke .3s, fill .3s; }
+  .sgx .icp { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .sgx .ic-g.on .ic { stroke: var(--ink); fill: color-mix(in srgb, var(--ink) 12%, var(--chip)); }
+  .sgx .ic-g.on .icp { stroke: var(--ink); }
+  .static .scrolly { height: auto; }
+  .static .scrolly .stage { position: static; height: auto; }
+
+
+  /* Cyclife : un nuage de points 3D, comme les scans bruts */
+  .pc-wide { margin-top: 34px; }
+  .pc-wide .cap { color: var(--muted); font-size: 16px; margin: 0; max-width: 64ch; }
+  .pc { position: relative; border-radius: 18px; overflow: hidden; background: #0B0D13; border: 1px solid var(--line); box-shadow: var(--shadow); margin-bottom: 16px; }
+  #pc-cv { display: block; width: 100%; aspect-ratio: 21 / 9; cursor: grab; touch-action: pan-y; }
+  #pc-cv:active { cursor: grabbing; }
+  .pc-tag { position: absolute; top: 16px; left: 16px; display: flex; align-items: center; gap: 7px; font: 600 12.5px "Hanken Grotesk", sans-serif; color: #E3E8FF; background: rgba(11, 13, 19, .72); backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; padding: 6px 12px 6px 10px; }
+  .pc-tag svg { width: 13px; height: 13px; }
+  .pc-status { position: absolute; left: 16px; bottom: 16px; font: 500 12.5px "Hanken Grotesk", sans-serif; color: rgba(227, 232, 255, .75); font-variant-numeric: tabular-nums; background: rgba(11, 13, 19, .72); border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; padding: 6px 12px; backdrop-filter: blur(4px); }
+
+  /* Et aussi : une liste, pas des blocs */
+  .more-k { color: var(--muted); font-size: 15px; margin: 0 0 10px; }
+  .more-k ~ .more-k { margin-top: 48px; }
+  .row { display: grid; grid-template-columns: 300px minmax(0, 1fr) auto; gap: 40px; align-items: baseline; padding: 34px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .row .k { font: 420 clamp(40px, 3.8vw, 56px)/1 "Newsreader", serif; letter-spacing: -0.03em; white-space: nowrap; }
+  .row h3 { font-size: 26px; margin: 0 0 8px; }
+  .row p { margin: 0; color: var(--muted); font-size: 17px; max-width: 58ch; }
+  .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; padding: 30px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stack-grid h4 { font: 600 14px "Hanken Grotesk", sans-serif; color: var(--muted); margin: 0 0 16px; }
+  .stack-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 13px; }
+  .stack-grid li { display: flex; align-items: center; gap: 12px; font-size: 16px; }
+  .stack-grid svg { flex: none; width: 22px; height: 22px; color: var(--text); transition: color .25s; }
+  .stack-grid li:hover svg { color: var(--c, var(--ink)); }
+  /* Contexte sous le titre, comme une ligne de signature */
+  h3 + .meta { margin: -8px 0 20px; font-size: 16px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 30px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .tools li { font-size: 15.5px; padding: 7px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--chip); transition: background-color .4s; }
+  .aside { color: var(--muted); font-size: 16px; margin: 18px 0 0; }
+  .row .go { color: var(--text); text-underline-offset: 4px; white-space: nowrap; font-size: 16px; }
+
+  /* Quirinus : la vidéo du README */
+  .photo video { display: block; width: 100%; height: auto; }
+
+  /* Parcours : une frise qui débouche sur le contact */
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; list-style: none; margin: 56px 0 0; padding: 40px 0 0; }
+  .timeline::before, .timeline::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--line); }
+  .timeline::after { background: var(--text); transform-origin: left; transform: scaleX(0); transition: transform 1.6s cubic-bezier(.6, 0, .2, 1) .2s; right: 20%; }
+  .timeline.in::after { transform: scaleX(1); }
+  .timeline li { position: relative; font-size: 15.5px; color: var(--muted); }
+  .timeline li::before { content: ""; position: absolute; top: -40px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--text); box-sizing: border-box; z-index: 1; transition: background-color .4s; }
+  .timeline .y { display: block; font: 420 34px/1 "Newsreader", serif; color: var(--text); margin-bottom: 12px; }
+  .timeline b { display: block; color: var(--text); font-weight: 600; font-size: 16.5px; margin-bottom: 6px; }
+  .timeline li.next::before { border-color: var(--ink); background: var(--ink); animation: ping-ink 2.2s infinite; }
+  .timeline li.next::after { content: ""; position: absolute; top: -34px; right: 100%; width: 28px; border-top: 2px dashed var(--ink); }
+  .timeline li.next .y, .timeline li.next b { color: var(--ink); }
+  @keyframes ping-ink { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink) 50%, transparent); } 70%, 100% { box-shadow: 0 0 0 10px transparent; } }
+  .static .timeline::after { transform: scaleX(1); transition: none; }
+  .static .timeline li.next::before { animation: none; }
+
 
   /* Contact */
   .contact { padding: 180px 0 140px; }
@@ -100,12 +214,28 @@
 
   @media (max-width: 900px) {
     .hero { padding: 9vh 0 10vh; }
-    .case, .about { grid-template-columns: 1fr; gap: 34px; }
+    .case { grid-template-columns: 1fr; gap: 34px; margin-bottom: 100px; }
     .case:nth-of-type(even) .viz { order: 0; }
     .case .viz { min-height: 0; }
-    .case { margin-bottom: 100px; }
+    .row { grid-template-columns: 1fr; gap: 10px; padding: 28px 0; }
+    .stack-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+    .scrolly { height: auto; margin: 20px 0; }
+    .scrolly .stage { position: static; height: auto; }
+    .sg-track, .steps { display: none; }
+    #pc-cv { aspect-ratio: 4 / 3; }
+    .sgx { max-height: none; }
+    .sgx text:not([class]) { font-size: 23px; }
+    .pfx .rl { font-size: 20px; }
+    .mission h4 { margin-top: 50px; }
+    .ill .num { font-size: 56px; }
+    .ill .lab { font-size: 20px; }
+    .vision { height: 130vh; }
+    .timeline { grid-template-columns: 1fr; gap: 30px; padding: 0 0 0 34px; }
+    .timeline::before { left: 6px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+    .timeline::after, .timeline li.next::after { display: none; }
+    .timeline li::before { top: 8px; left: -34px; }
     section.block { padding-top: 110px; }
-    .logos { gap: 22px 36px; }
+    .logos { gap: 22px 34px; }
     .logos img { height: 24px; } .logos .tall img { height: 32px; }
     .ticket { grid-template-columns: 1fr; }
     .t-main { padding: 18px 20px 20px; }
@@ -124,7 +254,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">Loïc Debuchy</a>
-    <nav aria-label="Sections"><a href="#projets">Projets</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
     <a class="tool" href="#" title="Version anglaise (non branchée dans la maquette)">EN</a>
     <button class="tool" id="theme" type="button">Sombre</button>
     <a class="btn small primary" href="#" title="Non branché dans la maquette">CV</a>
@@ -134,8 +264,7 @@
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <p class="hello" id="hello">Bonjour, je suis Loïc.</p>
-      <h1>Je construis des logiciels utiles, <em>du besoin à la mise en production.</em></h1>
+      <h1>Je construis des systèmes utiles, <em>du besoin à la mise en production.</em></h1>
       <p class="lede">Élève ingénieur en informatique et IA à l'ESIEE Paris, développeur full-stack en alternance chez Société Générale.</p>
       <p class="avail"><span class="dot" aria-hidden="true"></span>Je cherche un stage de fin d'études à l'étranger, de mars à septembre 2027.</p>
       <div class="ctas">
@@ -153,62 +282,89 @@
         <li><img src="assets/logos/societe-generale.svg" alt="Société Générale"></li>
         <li><img src="assets/logos/hsbc.svg" alt="HSBC"></li>
         <li class="tall"><img src="assets/logos/cyclife.png" alt="Cyclife, groupe EDF"></li>
+        <li><span class="wordmark serif-mark" title="Logo officiel à fournir">deLACHAISE<small>Immobilier</small></span></li>
+        <li class="xl"><img src="assets/logos/alten.svg" alt="Alten"></li>
         <li class="tall"><img src="assets/logos/esiee.svg" alt="ESIEE Paris"></li>
       </ul>
     </div>
   </div>
 
+  <section class="vision" id="vision">
+    <div class="stick"><div class="wrap"><p id="vision-text">Le code n'est qu'un outil. Ce qui m'intéresse, c'est le produit : partir d'un vrai besoin, construire pour ceux qui s'en servent.</p></div></div>
+  </section>
+
   <section class="block" id="projets">
     <div class="wrap">
       <h2 class="reveal">Ce que j'ai construit</h2>
-      <p class="intro reveal">L'essentiel de mon travail tourne à l'intérieur d'une banque : il y a peu à montrer à l'écran. Voici ce qu'il fait, et ce qu'il a changé.</p>
+      <p class="intro reveal">Des systèmes utilisés par des millions de personnes, et des projets construits de A à Z. De la banque au nucléaire, de l'IA à l'embarqué.</p>
 
-      <article class="case">
-        <div class="reveal">
-          <p class="meta">Société Générale, en alternance depuis septembre 2024</p>
+      <article class="case wide">
+        <div class="reveal wide-text">
           <h3>Au cœur de la sécurité de la banque en ligne</h3>
-          <p>Mon équipe gère les services qui vérifient que c'est bien vous quand vous faites une opération en ligne. J'y ai conçu seul, de l'interface jusqu'au serveur, une plateforme qui permet de tester plus de 100 de ces services. Les requêtes s'enregistrent et se partagent entre collègues ; son déploiement est en cours.</p>
-          <p class="result">J'ai aussi fait évoluer l'envoi des codes de sécurité, par SMS ou par appel vocal : ce changement est en production dans 4 applications qui servent 12 millions de clients hors de France.</p>
-          <details>
-            <summary>Comment ça marche, pour les développeurs</summary>
-            <ul>
-              <li>Plateforme de test de plus de 100 services de sécurité REST et SOAP, avec des jeux de requêtes enregistrables et partageables.</li>
-              <li>Intégration aux systèmes internes d'authentification de la banque (bibliothèques propriétaires) pour générer des jetons de test ; extraction des logs de chaque requête, filtrés parmi des millions d'événements par seconde.</li>
-              <li>Règles de choix du canal (SMS ou appel vocal) pour les codes d'authentification forte, dans 4 applications back-end.</li>
-              <li>Appel redondant repéré dans un flux de microservices de plusieurs milliers de requêtes par seconde : environ un tiers d'appels en moins vers le service visé (estimation).</li>
-            </ul>
-            <p class="stack">React, TypeScript, Redux-Saga, Java, Spring Boot, MongoDB, Docker, Kubernetes, Kibana</p>
-          </details>
+          <p class="meta">Société Générale · en alternance depuis septembre 2024</p>
+          <p>Chaque opération sensible faite à distance passe par les services de mon équipe, qui vérifient que c'est bien vous. J'y mène deux missions.</p>
         </div>
-        <div class="viz pair reveal" aria-hidden="true">
-          <div><span class="big">100+<svg class="under" viewBox="0 0 300 20" preserveAspectRatio="none"><path class="pen" pathLength="1" d="M4 12 C 70 18, 170 5, 296 11"/></svg></span><br><span>services de sécurité couverts par la plateforme, conçue seul</span></div>
-          <div><span class="big">12&nbsp;M<svg class="under" viewBox="0 0 300 20" preserveAspectRatio="none"><path class="pen" pathLength="1" d="M4 10 C 90 4, 200 18, 296 12"/></svg></span><br><span>clients servis par les 4 applications où mon changement est en production</span></div>
+        <div class="mission">
+          <h4 class="reveal">Une plateforme pour les développeurs</h4>
+          <p class="reveal wide-text">J'ai conçu et développé seul, de l'interface jusqu'au serveur, une plateforme qui répertorie plus de 100 de ces services. Les développeurs s'en servent pour les superviser, les tester et faire des opérations manuelles : appeler un service en un clic, rejouer un scénario d'appel partagé, ouvrir ses logs déjà filtrés. Elle travaille à côté du trafic des clients, qui ne passe jamais par elle. Pensée pour mon équipe et les équipes d'homologation avant chaque mise en production, elle est en cours de déploiement.</p>
+          <figure class="pf-fig reveal">
+            <svg class="ill sgx pfx" id="pf-svg" role="img" aria-label="Schéma : les développeurs de mon équipe et de l'homologation utilisent ma plateforme pour superviser, tester, appeler à la main et lire les logs filtrés de plus de 100 services de sécurité."></svg>
+          </figure>
         </div>
+        <div class="mission">
+          <h4 class="reveal">Le bon canal pour 12 millions de clients</h4>
+          <p class="result reveal wide-text">En production, j'ai fait évoluer le choix du canal d'envoi des codes de sécurité, SMS ou appel vocal, dans 4 applications qui servent 12 millions de clients hors de France.</p>
+        <div class="scrolly" id="sg-scrolly">
+          <div class="stage">
+            <div class="sg-track" aria-hidden="true"><span id="sg-bar"></span></div>
+            <ol class="steps" id="sg-steps" aria-hidden="true">
+              <li>Le client confirme une opération</li>
+              <li>Les services de sécurité vérifient</li>
+              <li>Le code part par le bon canal</li>
+              <li>Opération validée</li>
+            </ol>
+            <svg class="ill sgx" id="sg-svg" role="img" aria-label="Animation : un client confirme un virement sur son téléphone. La demande passe par les services de sécurité de mon équipe. Le code part par SMS ou par appel vocal, selon les règles que j'ai fait évoluer, puis l'opération est validée. 12 millions de clients sont concernés."></svg>
+            <p class="cap sg-cap">Illustration simplifiée, valeurs fictives.</p>
+          </div>
+        </div>
+        </div>
+        <details>
+          <summary>Comment ça marche, pour les développeurs</summary>
+          <ul>
+            <li>Plateforme pensée pour remplacer Postman dans l'équipe : catalogue de plus de 100 services de sécurité, appels enregistrables.</li>
+            <li>Scénarios d'appel partagés entre les utilisateurs de la plateforme, avec gestion des droits : utilisation et duplication pour tous, modification et suppression réservées à leur auteur. Ils servent aux appels manuels de l'équipe et des homologateurs avant chaque mise en production.</li>
+            <li>Reliée aux outils internes de la banque, avec accès direct aux logs de chaque appel dans le centre de logs, déjà filtrés.</li>
+            <li>Règles de choix du canal (SMS ou appel vocal) pour les codes d'authentification forte, dans 4 applications back-end.</li>
+          </ul>
+        </details>
       </article>
 
-      <article class="case">
-        <div class="reveal">
-          <p class="meta">Cyclife, groupe EDF, stages en 2023 et 2024</p>
+      <article class="case wide">
+        <div class="reveal wide-text">
           <h3>Visiter une centrale nucléaire depuis son bureau</h3>
-          <p>J'ai développé une application de visite virtuelle de centrales nucléaires, sur le principe de Street View : on avance pas à pas et on regarde autour de soi, sans se déplacer sur le site.</p>
+          <p class="meta">Cyclife, groupe EDF, stages en 2023 et 2024</p>
+          <p>J'ai développé une application de visite virtuelle de centrales nucléaires, sur le principe de Street View : on avance pas à pas et on regarde autour de soi, sans se déplacer sur le site. Elle donne accès, depuis un bureau, à des zones industrielles très confidentielles.</p>
           <p class="result">Elle s'appuie sur plusieurs téraoctets de scans 3D bruts.</p>
-          <details>
-            <summary>Comment ça marche, pour les développeurs</summary>
-            <ul><li>Application de bureau Electron.js pour des visites virtuelles façon Street View.</li><li>Traitement de plusieurs téraoctets de scans 3D bruts.</li></ul>
-            <p class="stack">Electron.js, JavaScript</p>
-          </details>
         </div>
-        <div class="viz reveal" aria-hidden="true">
-          <div class="pano" id="pano"><svg class="strip"></svg><div class="frame"><span>votre point de vue</span></div></div>
-          <p class="cap">Des téraoctets de scans, transformés en une visite où l'on avance d'un clic.</p>
-          <span class="illus">Illustration</span>
+        <div class="pc-wide reveal">
+          <div class="pc" aria-hidden="true">
+            <canvas id="pc-cv"></canvas>
+            <span class="pc-tag"><svg viewBox="0 0 16 16"><path d="M4 7h8v7H4z M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Zone à accès restreint</span>
+            <span class="pc-status" id="pc-status">Numérisation 3D</span>
+          </div>
+          <p class="cap">Illustration : un nuage de points, comme ceux des scans bruts que traitait l'application. Glissez l'image pour tourner autour.</p>
         </div>
+        <details>
+          <summary>Comment ça marche, pour les développeurs</summary>
+          <ul><li>Application de bureau Electron.js pour des visites virtuelles façon Street View.</li><li>Traitement de plusieurs téraoctets de scans 3D bruts.</li></ul>
+          <p class="stack">Electron.js, JavaScript</p>
+        </details>
       </article>
 
       <article class="case">
         <div class="reveal">
-          <p class="meta">Projet à trois, depuis novembre 2026</p>
           <h3>Un maître du jeu IA qui tourne en local et n'invente rien</h3>
+          <p class="meta">Projet à trois, depuis novembre 2026</p>
           <p>À trois, nous construisons un maître du jeu animé par un modèle de langage qui tourne sur une seule machine. Un moteur de jeu valide chacune de ses actions, et un seuil de confiance l'empêche d'inventer des réponses.</p>
           <p class="result">Ma partie : la recherche dans les documents du jeu, le suivi de chaque tour et les tests.</p>
           <details>
@@ -224,20 +380,16 @@
         </div>
         <div class="viz reveal" aria-hidden="true">
           <svg class="ill" viewBox="0 0 520 320">
-            <!-- Les règles du jeu -->
             <line class="ln" x1="20" y1="262" x2="180" y2="262"/>
             <rect class="ln fl" x="32" y="122" width="34" height="140" rx="3"/>
             <rect class="ln fl" x="70" y="100" width="30" height="162" rx="3"/>
             <rect class="ln fl" x="104" y="132" width="40" height="130" rx="3"/>
             <path class="ln" d="M32 142 H66 M32 242 H66 M70 120 H100 M70 242 H100 M104 152 H144 M104 242 H144"/>
             <text x="22" y="296">les règles du jeu</text>
-            <!-- La loupe qui cherche -->
             <circle class="ac" cx="134" cy="150" r="26" style="fill: color-mix(in srgb, var(--chip) 55%, transparent)"/>
             <path class="ac" d="M153 169 L176 192" style="stroke-width: 6"/>
-            <!-- Le trajet de la réponse -->
             <path class="pen" pathLength="1" d="M186 196 C 220 170, 250 200, 284 180"/>
             <path class="pen" pathLength="1" d="M272 172 L 285 180 L 274 191"/>
-            <!-- La machine unique -->
             <rect class="ln fl" x="300" y="116" width="184" height="118" rx="8"/>
             <rect class="bar" x="322" y="138" width="104" height="8" rx="4"/>
             <rect class="bar" x="322" y="156" width="136" height="8" rx="4"/>
@@ -245,7 +397,6 @@
             <rect class="bar" x="322" y="192" width="118" height="8" rx="4"/>
             <rect class="ln fl" x="284" y="234" width="216" height="14" rx="7"/>
             <text x="300" y="282">une seule machine, hors ligne</text>
-            <!-- Sa réponse, vérifiée -->
             <path class="ln fl" d="M300 24 H486 a12 12 0 0 1 12 12 V70 a12 12 0 0 1 -12 12 H372 L356 98 L352 82 H300 a12 12 0 0 1 -12 -12 V36 a12 12 0 0 1 12 -12 Z"/>
             <text class="say" x="306" y="58">« La porte est verrouillée. »</text>
             <rect class="acf" x="480" y="8" width="30" height="30" rx="9"/>
@@ -258,83 +409,61 @@
 
       <article class="case">
         <div class="reveal">
+          <h3>Quirinus, un mini sentinelle programmé en assembleur</h3>
           <p class="meta">Projet ESIEE Paris, janvier 2025</p>
-          <h3>Quirinus, un robot sentinelle programmé en assembleur</h3>
-          <p>J'ai conçu Quirinus de bout en bout : l'idée, la logique et le matériel ajouté. Il mesure la pièce, patrouille et marque les intrus au stylo.</p>
+          <p>J'ai conçu Quirinus de bout en bout : l'idée, la logique, le matériel ajouté et même son logo. Il mesure sa zone de patrouille, se place au centre, puis patrouille et pique au stylo tout intrus qu'il percute.</p>
           <p class="result">Tout est écrit en assembleur ARM, sans aucune bibliothèque.</p>
+          <p><a href="https://github.com/ldebuchy/Quirinus">Voir le code sur GitHub</a></p>
         </div>
-        <div class="viz reveal" aria-hidden="true">
-          <svg class="ill" id="q-ill" viewBox="0 0 520 330">
-            <!-- La pièce, vue de dessus -->
-            <path class="ln" d="M210 20 H30 V300 H490 V20 H290" style="stroke-width: 4"/>
-            <!-- Sa ronde -->
-            <path class="soft" id="q-route" d="M150 70 H370 A60 60 0 0 1 430 130 V180 A60 60 0 0 1 370 240 H150 A60 60 0 0 1 90 180 V130 A60 60 0 0 1 150 70 Z"/>
-            <text x="388" y="58">sa ronde</text>
-            <!-- La mesure de la pièce -->
-            <path class="ln" d="M56 278 H464 M56 270 V286 M464 270 V286" style="stroke: var(--muted)"/>
-            <text x="188" y="268">il mesure la pièce</text>
-            <!-- Un intrus, marqué au stylo -->
-            <g class="ln fl" style="stroke-width: 1.6">
-              <ellipse cx="236" cy="140" rx="8" ry="15" transform="rotate(-14 236 140)"/>
-              <ellipse cx="262" cy="166" rx="8" ry="15" transform="rotate(-14 262 166)"/>
-            </g>
-            <path class="pen" pathLength="1" d="M214 124 C 240 150, 262 172, 288 192 M288 120 C 262 146, 240 170, 214 194"/>
-            <text x="184" y="222">un intrus, marqué au stylo</text>
-            <!-- Quirinus -->
-            <g id="q-bot">
-              <rect class="ln" x="-11" y="-33" width="22" height="9" rx="3" style="fill: var(--text)"/>
-              <rect class="ln" x="-11" y="24" width="22" height="9" rx="3" style="fill: var(--text)"/>
-              <circle class="ln ok" r="26"/>
-              <rect class="ln fl" x="-13" y="-11" width="22" height="22" rx="4"/>
-              <circle cx="-6" cy="-4" r="1.8" style="fill: var(--text)"/>
-              <circle cx="-6" cy="4" r="1.8" style="fill: var(--text)"/>
-              <path class="ln" d="M1 -5 Q 5 0 1 5" style="stroke-width: 1.6"/>
-              <path class="ac" d="M14 18 L 30 30" style="stroke-width: 4"/>
-            </g>
-          </svg>
-          <p class="cap">Quirinus fait sa ronde, mesure la pièce et marque d'un trait de stylo ce qui n'a rien à y faire.</p>
-          <span class="illus">Illustration</span>
-        </div>
+        <figure class="viz photo reveal" style="margin:0; min-height:0; overflow:visible; border-radius:0">
+          <div class="frame-img">
+            <video id="q-video" src="assets/quirinus-demo.mp4" poster="assets/quirinus-demo.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo : Quirinus avance sur un bureau, une batterie avec un visage dessiné sur le dessus."></video>
+          </div>
+          <figcaption class="cap" style="margin-top:14px">Quirinus en patrouille (vidéo du README du projet).</figcaption>
+        </figure>
       </article>
 
-      <div class="duo">
-        <div class="mini reveal">
-          <div class="big">1 semaine</div>
-          <h3>Nicechat, une messagerie construite seul</h3>
-          <p>Espaces de travail, salons, liens d'invitation et messages quasi instantanés, déployés automatiquement sur un serveur.</p>
+      <div class="more reveal">
+        <p class="more-k">Et aussi</p>
+        <div class="row">
+          <div class="k">1 semaine</div>
+          <div><h3>Nicechat, une messagerie construite seul</h3><p>Espaces de travail, salons, liens d'invitation et messages quasi instantanés, déployés automatiquement sur un serveur.</p></div>
+          <a class="go" href="https://github.com/ldebuchy/nicechat">Voir le code</a>
         </div>
-        <div class="mini reveal">
-          <div class="big">100&nbsp;%</div>
-          <h3>Responsable comptable à la Junior ESIEE</h3>
-          <p>Je tiens les comptes de notre junior-entreprise. J'ai fait passer la facturation à la facture électronique et formé l'équipe. Résultat à l'audit financier national : 100 %.</p>
+        <p class="more-k">Avec quoi je construis</p>
+        <div class="stack-grid">
+          <div><h4>Logiciel</h4><ul><li style="--c:#E76F00"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z"/></svg>Java</li><li style="--c:#6DB33F"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m23.693 10.7058-4.73-8.1844c-.4094-.7106-1.4166-1.2942-2.2402-1.2942H7.2725c-.819 0-1.8308.5836-2.2402 1.2942L.307 10.7058c-.4095.7106-.4095 1.873 0 2.5837l4.7252 8.189c.4094.7107 1.4166 1.2943 2.2402 1.2943h9.455c.819 0 1.826-.5836 2.2402-1.2942l4.7252-8.189c.4095-.7107.4095-1.8732 0-2.5838zM10.9763 5.7547c0-.5365.4377-.9742.9742-.9742s.9742.4377.9742.9742v5.8217c0 .5366-.4377.9742-.9742.9742s-.9742-.4376-.9742-.9742zm.9742 12.4294c-3.6427 0-6.6077-2.965-6.6077-6.6077.0047-2.0896.993-4.0521 2.6685-5.304a.8657.8657 0 0 1 1.2142.1788.8657.8657 0 0 1-.1788 1.2143c-2.1602 1.6048-2.612 4.6592-1.0072 6.8194 1.6049 2.1603 4.6593 2.612 6.8195 1.0072 1.2378-.9177 1.9673-2.372 1.9673-3.9157a4.8972 4.8972 0 0 0-1.9861-3.925c-.386-.2824-.466-.8284-.1836-1.2143.2824-.386.8283-.466 1.2143-.1835 1.6895 1.2471 2.6826 3.2238 2.6873 5.3228 0 3.6474-2.965 6.6077-6.6077 6.6077z"/></svg>Spring Boot</li><li style="--c:#3178C6"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>TypeScript</li><li style="--c:#149ECA"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>React</li><li style="--c:#512BD4"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M1.194 7.543v8.913c0 1.103.588 2.122 1.544 2.674l7.718 4.456a3.086 3.086 0 0 0 3.088 0l7.718-4.456a3.087 3.087 0 0 0 1.544-2.674V7.543a3.084 3.084 0 0 0-1.544-2.673L13.544.414a3.086 3.086 0 0 0-3.088 0L2.738 4.87a3.085 3.085 0 0 0-1.544 2.673Zm5.403 2.914v3.087a.77.77 0 0 0 .772.772.773.773 0 0 0 .772-.772.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546 2.314 2.314 0 1 1-4.631 0v-3.087c0-.615.244-1.203.679-1.637a2.312 2.312 0 0 1 3.274 0c.434.434.678 1.023.678 1.637a.769.769 0 0 1-.226.545.767.767 0 0 1-1.091 0 .77.77 0 0 1-.226-.545.77.77 0 0 0-.772-.772.771.771 0 0 0-.772.772Zm12.35 3.087a.77.77 0 0 1-.772.772h-.772v.772a.773.773 0 0 1-1.544 0v-.772h-1.544v.772a.773.773 0 0 1-1.317.546.775.775 0 0 1-.226-.546v-.772H12a.771.771 0 1 1 0-1.544h.772v-1.543H12a.77.77 0 1 1 0-1.544h.772v-.772a.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546v.772h1.544v-.772a.773.773 0 0 1 1.544 0v.772h.772a.772.772 0 0 1 0 1.544h-.772v1.543h.772a.776.776 0 0 1 .772.772Zm-3.088-2.315h-1.544v1.543h1.544v-1.543Z"/></svg>C#</li><li style="--c:#512BD4"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M24 8.77h-2.468v7.565h-1.425V8.77h-2.462V7.53H24zm-6.852 7.565h-4.821V7.53h4.63v1.24h-3.205v2.494h2.953v1.234h-2.953v2.604h3.396zm-6.708 0H8.882L4.78 9.863a2.896 2.896 0 0 1-.258-.51h-.036c.032.189.048.592.048 1.21v5.772H3.157V7.53h1.659l3.965 6.32c.167.261.275.442.323.54h.024c-.04-.233-.06-.629-.06-1.185V7.529h1.372zm-8.703-.693a.868.829 0 0 1-.869.829.868.829 0 0 1-.868-.83.868.829 0 0 1 .868-.828.868.829 0 0 1 .869.829Z"/></svg>.NET</li><li style="--c:#47848F"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.0111 0c-.85 0-1.5392.6891-1.5392 1.5392 0 .8501.6891 1.5393 1.5392 1.5393.595 0 1.11-.338 1.3662-.832 2.2208 1.2675 3.847 5.4728 3.847 10.3623 0 2.0715-.2891 4.056-.825 5.7685a.3215.3215 0 0 0 .2107.403.322.322 0 0 0 .4033-.2111c.5558-1.7763.8542-3.8251.8542-5.9604 0-5.1927-1.7717-9.686-4.3206-11.0027.001-.0223.0035-.0443.0035-.0669 0-.85-.6891-1.5392-1.5393-1.5392zm0 .6432a.896.896 0 1 1 0 1.792.896.896 0 1 1 0-1.792zm-5.486 4.3052c-2.067.0074-3.6473.6646-4.3885 1.9485-.7375 1.2774-.5267 2.971.5113 4.7813a.3217.3217 0 0 0 .558-.32C2.271 9.7274 2.089 8.266 2.6938 7.2185c.821-1.422 3.033-1.9552 5.9321-1.4271a.3216.3216 0 0 0 .1153-.6329c-.784-.1428-1.5271-.2125-2.216-.21zm11.0522.0176a.3216.3216 0 0 0-.0084.6432c1.8337.0239 3.1556.5956 3.7502 1.6256.8192 1.419.1798 3.5947-1.7182 5.837a.322.322 0 0 0 .0377.4535.3215.3215 0 0 0 .4532-.0377c2.0535-2.426 2.7708-4.8661 1.7845-6.5744-.7257-1.257-2.26-1.9207-4.299-1.9472zm-2.6984.2924a.3225.3225 0 0 0-.0647.0072c-1.8568.3979-3.8333 1.1755-5.7314 2.2714-4.5699 2.6384-7.5924 6.4948-7.3601 9.3717-.4726.2628-.7928.7664-.7928 1.3455 0 .85.6892 1.5392 1.5393 1.5392.85 0 1.5392-.6891 1.5392-1.5392 0-.8501-.6891-1.5393-1.5392-1.5393-.038 0-.0754.003-.1128.0057-.1002-2.5597 2.7434-6.1412 7.048-8.6265 1.8413-1.063 3.7551-1.8163 5.5445-2.1997a.3217.3217 0 0 0-.07-.636zm-2.8787 6.2364a1.1192 1.1192 0 0 0-.2243.0255c-.6012.1301-.983.7225-.8533 1.3238.1302.6012.7226.9832 1.3238.8533.6012-.1302.9832-.7226.8533-1.3238-.1139-.526-.5816-.8844-1.0995-.8788zM4.532 13.341a.321.321 0 0 0-.2318.0835.3214.3214 0 0 0-.0214.4542c1.2682 1.3936 2.9157 2.701 4.7946 3.7857 4.4146 2.5489 9.1056 3.2849 11.5608 1.8392a1.53 1.53 0 0 0 .8966.2899c.8501 0 1.5392-.6891 1.5392-1.5392 0-.8501-.689-1.5393-1.5392-1.5393-.85 0-1.5392.6892-1.5392 1.5393 0 .276.0737.5344.201.7584-2.2448 1.214-6.631.5002-10.7976-1.9054-1.8228-1.0524-3.418-2.3181-4.6404-3.6614a.3206.3206 0 0 0-.2226-.1049zm-2.0628 4.0172a.896.896 0 1 1 0 1.792.896.896 0 1 1 0-1.792zm19.0616 0a.896.896 0 1 1 0 1.792.891.891 0 0 1-.5864-.2194c-.0025-.004-.0039-.0083-.0066-.0123a.3195.3195 0 0 0-.0957-.0914.896.896 0 0 1 .6887-1.4689zm-14.0045 1.368a.3215.3215 0 0 0-.3207.4296C8.2793 22.154 10.036 24 12.0111 24c1.4406 0 2.7735-.9822 3.8128-2.711a.3215.3215 0 0 0-.11-.4413.3219.3219 0 0 0-.4415.11c-.934 1.5537-2.0812 2.399-3.2613 2.399-1.6407 0-3.2075-1.6465-4.2-4.4179a.3216.3216 0 0 0-.2848-.2126z"/></svg>Electron</li></ul></div>
+          <div><h4>Données et IA</h4><ul><li style="--c:#3776AB"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg>Python</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.361 10.26a.894.894 0 0 0-.558.47l-.072.148.001.207c0 .193.004.217.059.353.076.193.152.312.291.448.24.238.51.3.872.205a.86.86 0 0 0 .517-.436.752.752 0 0 0 .08-.498c-.064-.453-.33-.782-.724-.897a1.06 1.06 0 0 0-.466 0zm-9.203.005c-.305.096-.533.32-.65.639a1.187 1.187 0 0 0-.06.52c.057.309.31.59.598.667.362.095.632.033.872-.205.14-.136.215-.255.291-.448.055-.136.059-.16.059-.353l.001-.207-.072-.148a.894.894 0 0 0-.565-.472 1.02 1.02 0 0 0-.474.007Zm4.184 2c-.131.071-.223.25-.195.383.031.143.157.288.353.407.105.063.112.072.117.136.004.038-.01.146-.029.243-.02.094-.036.194-.036.222.002.074.07.195.143.253.064.052.076.054.255.059.164.005.198.001.264-.03.169-.082.212-.234.15-.525-.052-.243-.042-.28.087-.355.137-.08.281-.219.324-.314a.365.365 0 0 0-.175-.48.394.394 0 0 0-.181-.033c-.126 0-.207.03-.355.124l-.085.053-.053-.032c-.219-.13-.259-.145-.391-.143a.396.396 0 0 0-.193.032zm.39-2.195c-.373.036-.475.05-.654.086-.291.06-.68.195-.951.328-.94.46-1.589 1.226-1.787 2.114-.04.176-.045.234-.045.53 0 .294.005.357.043.524.264 1.16 1.332 2.017 2.714 2.173.3.033 1.596.033 1.896 0 1.11-.125 2.064-.727 2.493-1.571.114-.226.169-.372.22-.602.039-.167.044-.23.044-.523 0-.297-.005-.355-.045-.531-.288-1.29-1.539-2.304-3.072-2.497a6.873 6.873 0 0 0-.855-.031zm.645.937a3.283 3.283 0 0 1 1.44.514c.223.148.537.458.671.662.166.251.26.508.303.82.02.143.01.251-.043.482-.08.345-.332.705-.672.957a3.115 3.115 0 0 1-.689.348c-.382.122-.632.144-1.525.138-.582-.006-.686-.01-.853-.042-.57-.107-1.022-.334-1.35-.68-.264-.28-.385-.535-.45-.946-.03-.192.025-.509.137-.776.136-.326.488-.73.836-.963.403-.269.934-.46 1.422-.512.187-.02.586-.02.773-.002zm-5.503-11a1.653 1.653 0 0 0-.683.298C5.617.74 5.173 1.666 4.985 2.819c-.07.436-.119 1.04-.119 1.503 0 .544.064 1.24.155 1.721.02.107.031.202.023.208a8.12 8.12 0 0 1-.187.152 5.324 5.324 0 0 0-.949 1.02 5.49 5.49 0 0 0-.94 2.339 6.625 6.625 0 0 0-.023 1.357c.091.78.325 1.438.727 2.04l.13.195-.037.064c-.269.452-.498 1.105-.605 1.732-.084.496-.095.629-.095 1.294 0 .67.009.803.088 1.266.095.555.288 1.143.503 1.534.071.128.243.393.264.407.007.003-.014.067-.046.141a7.405 7.405 0 0 0-.548 1.873c-.062.417-.071.552-.071.991 0 .56.031.832.148 1.279L3.42 24h1.478l-.05-.091c-.297-.552-.325-1.575-.068-2.597.117-.472.25-.819.498-1.296l.148-.29v-.177c0-.165-.003-.184-.057-.293a.915.915 0 0 0-.194-.25 1.74 1.74 0 0 1-.385-.543c-.424-.92-.506-2.286-.208-3.451.124-.486.329-.918.544-1.154a.787.787 0 0 0 .223-.531c0-.195-.07-.355-.224-.522a3.136 3.136 0 0 1-.817-1.729c-.14-.96.114-2.005.69-2.834.563-.814 1.353-1.336 2.237-1.475.199-.033.57-.028.776.01.226.04.367.028.512-.041.179-.085.268-.19.374-.431.093-.215.165-.333.36-.576.234-.29.46-.489.822-.729.413-.27.884-.467 1.352-.561.17-.035.25-.04.569-.04.319 0 .398.005.569.04a4.07 4.07 0 0 1 1.914.997c.117.109.398.457.488.602.034.057.095.177.132.267.105.241.195.346.374.43.14.068.286.082.503.045.343-.058.607-.053.943.016 1.144.23 2.14 1.173 2.581 2.437.385 1.108.276 2.267-.296 3.153-.097.15-.193.27-.333.419-.301.322-.301.722-.001 1.053.493.539.801 1.866.708 3.036-.062.772-.26 1.463-.533 1.854a2.096 2.096 0 0 1-.224.258.916.916 0 0 0-.194.25c-.054.109-.057.128-.057.293v.178l.148.29c.248.476.38.823.498 1.295.253 1.008.231 2.01-.059 2.581a.845.845 0 0 0-.044.098c0 .006.329.009.732.009h.73l.02-.074.036-.134c.019-.076.057-.3.088-.516.029-.217.029-1.016 0-1.258-.11-.875-.295-1.57-.597-2.226-.032-.074-.053-.138-.046-.141.008-.005.057-.074.108-.152.376-.569.607-1.284.724-2.228.031-.26.031-1.378 0-1.628-.083-.645-.182-1.082-.348-1.525a6.083 6.083 0 0 0-.329-.7l-.038-.064.131-.194c.402-.604.636-1.262.727-2.04a6.625 6.625 0 0 0-.024-1.358 5.512 5.512 0 0 0-.939-2.339 5.325 5.325 0 0 0-.95-1.02 8.097 8.097 0 0 1-.186-.152.692.692 0 0 1 .023-.208c.208-1.087.201-2.443-.017-3.503-.19-.924-.535-1.658-.98-2.082-.354-.338-.716-.482-1.15-.455-.996.059-1.8 1.205-2.116 3.01a6.805 6.805 0 0 0-.097.726c0 .036-.007.066-.015.066a.96.96 0 0 1-.149-.078A4.857 4.857 0 0 0 12 3.03c-.832 0-1.687.243-2.456.698a.958.958 0 0 1-.148.078c-.008 0-.015-.03-.015-.066a6.71 6.71 0 0 0-.097-.725C8.997 1.392 8.337.319 7.46.048a2.096 2.096 0 0 0-.585-.041Zm.293 1.402c.248.197.523.759.682 1.388.03.113.06.244.069.292.007.047.026.152.041.233.067.365.098.76.102 1.24l.002.475-.12.175-.118.178h-.278c-.324 0-.646.041-.954.124l-.238.06c-.033.007-.038-.003-.057-.144a8.438 8.438 0 0 1 .016-2.323c.124-.788.413-1.501.696-1.711.067-.05.079-.049.157.013zm9.825-.012c.17.126.358.46.498.888.28.854.36 2.028.212 3.145-.019.14-.024.151-.057.144l-.238-.06a3.693 3.693 0 0 0-.954-.124h-.278l-.119-.178-.119-.175.002-.474c.004-.669.066-1.19.214-1.772.157-.623.434-1.185.68-1.382.078-.062.09-.063.159-.012z"/></svg>Ollama</li><li style="--c:#47A248"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"/></svg>MongoDB</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2C7 2 3.5 3.6 3.5 5.5v13C3.5 20.4 7 22 12 22s8.5-1.6 8.5-3.5v-13C20.5 3.6 17 2 12 2zm0 2c4.1 0 6.5 1.2 6.5 1.5S16.1 7 12 7 5.5 5.8 5.5 5.5 7.9 4 12 4zm6.5 14.5c0 .3-2.4 1.5-6.5 1.5s-6.5-1.2-6.5-1.5v-2.6c1.5.9 3.9 1.4 6.5 1.4s5-.5 6.5-1.4zm0-5c0 .3-2.4 1.5-6.5 1.5s-6.5-1.2-6.5-1.5v-2.6c1.5.9 3.9 1.4 6.5 1.4s5-.5 6.5-1.4zm0-5c0 .3-2.4 1.5-6.5 1.5S5.5 8.8 5.5 8.5V7.9C7 8.6 9.3 9 12 9s5-.4 6.5-1.1z"/></svg>SQL</li><li style="--c:#005571"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2.625 0v21.591L21.375 0zm10.864 12.47L3.477 24h17.522a18.755 18.755 0 0 0-7.51-11.53z"/></svg>Kibana</li></ul></div>
+          <div><h4>Cloud et DevOps</h4><ul><li style="--c:#2496ED"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></svg>Docker</li><li style="--c:#326CE5"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z"/></svg>Kubernetes</li><li style="--c:#FF9900"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.383.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.695-2.994z"/></svg>AWS</li><li style="--c:#D24939"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2.872 24h-.975a3.866 3.866 0 01-.07-.197c-.215-.666-.594-1.49-.692-2.154-.146-.984.78-1.039 1.374-1.465.915-.66 1.635-1.025 2.627-1.62.295-.179 1.182-.624 1.281-.829.201-.408-.345-.982-.49-1.3-.225-.507-.345-.937-.376-1.435-.824-.13-1.455-.627-1.844-1.185-.63-.925-1.066-2.635-.525-3.936.045-.103.254-.305.285-.463.06-.308-.105-.72-.12-1.048-.06-1.692.284-3.15 1.425-3.66.463-1.84 2.113-2.453 3.673-3.367.58-.342 1.224-.562 1.89-.807 2.372-.877 6.027-.712 7.994.783.836.633 2.176 1.97 2.656 2.939 1.262 2.555 1.17 6.825.287 9.934-.12.421-.29 1.032-.533 1.533-.168.35-.689 1.05-.625 1.36.064.314 1.19 1.17 1.432 1.395.434.422 1.26.975 1.324 1.5.07.557-.248 1.336-.41 1.875-.217.721-.436 1.441-.654 2.131H2.87zm11.104-3.54c-.545-.3-1.361-.622-2.065-.757-.87-.164-.78 1.188-.75 1.994.03.643.36 1.316.51 1.744.076.197.09.41.256.449.3.068 1.29-.326 1.575-.479.6-.328 1.064-.844 1.574-1.189.016-.17.016-.34.03-.508a2.648 2.648 0 00-1.095-.277c.314-.15.75-.15 1.035-.332l.016-.193c-.496-.03-.69-.254-1.021-.436zm7.454 2.935a17.78 17.78 0 00.465-1.752c.06-.287.215-.918.178-1.176-.059-.459-.684-.799-1.004-1.086-.584-.525-.95-.975-1.56-1.469-.249.375-.78.615-.983.914 1.447-.689 1.71 2.625 1.141 3.69.09.329.391.45.514.735l-.086.166h1.29c.013 0 .03 0 .044.014zm-6.634-.012c-.05-.074-.1-.135-.15-.209l-.301.195h.45zm2.77 0c.008-.209.018-.404.03-.598-.53.029-.825-.48-1.196-.527-.324-.045-.6.361-1.02.195-.095.105-.183.227-.284.316.154.18.295.375.424.584h.815c.014-.164.135-.285.3-.285.165 0 .284.121.284.27h.66zm2.116 0c-.314-.479-.947-.898-1.68-.555l-.03.541h1.71zm-8.51 0l-.104-.344c-.225-.72-.36-1.26-.405-1.68-.914-.436-1.875-.87-2.654-1.426-.15-.105-1.109-1.35-1.23-1.305-1.739.676-3.359 1.86-4.814 2.984.256.557.48 1.141.69 1.74h8.505zm8.265-2.113c-.029-.512-.164-1.56-.48-1.74-.66-.39-1.846.78-2.34.943.045.15.135.271.15.48.285-.074.645-.029.898.092-.299.03-.629.03-.824.164-.074.195.016.48-.029.764.69.197 1.5.303 2.385.332.164-.227.225-.645.211-1.082zm-4.08-.36c-.044.375.046.51.12.943 1.26.391 1.034-1.74-.135-.959zM8.76 19.5c-.45.457 1.27 1.082 1.814 1.115 0-.29.165-.564.135-.77-.65-.118-1.502-.042-1.945-.347zm5.565.215c0 .043-.061.03-.068.064.58.451 1.014.545 1.802.51.354-.262.67-.563 1.043-.807-.855.074-1.931.607-2.774.23zm3.42-17.726c-1.606-.906-4.35-1.591-6.076-.731-1.38.692-3.27 1.84-3.899 3.292.6 1.402-.166 2.686-.226 4.109-.018.757.36 1.42.391 2.242-.2.338-.825.38-1.26.356-.146-.729-.4-1.549-1.155-1.63-1.064-.116-1.845.764-1.89 1.683-.06 1.08.833 2.864 2.085 2.745.488-.046.608-.54 1.139-.54.285.57-.445.75-.523 1.154-.016.105.06.511.104.705.233.944.744 2.16 1.245 2.88.635.9 1.884 1.051 3.229 1.141.24-.525 1.125-.48 1.706-.346-.691-.27-1.336-.945-1.875-1.529-.615-.676-1.23-1.41-1.261-2.28 1.155 1.604 2.1 3 4.2 3.704 1.59.525 3.45-.254 4.664-1.109.51-.359.811-.93 1.17-1.439 1.35-1.936 1.98-4.71 1.846-7.394-.06-1.111-.06-2.221-.436-2.955-.389-.781-1.695-1.471-2.475-.781-.15-.764.63-1.23 1.545-.96-.66-.854-1.336-1.858-2.266-2.384zM13.58 14.896c.615 1.544 2.724 1.363 4.505 1.323-.084.194-.256.435-.465.515-.57.232-2.145.408-2.937-.012-.506-.27-.824-.873-1.102-1.227-.137-.172-.795-.608-.012-.609zm.164-.87c.893.464 2.52.517 3.731.48.066.267.066.593.068.913-1.55.08-3.386-.304-3.794-1.395h-.005zm6.675-.586c-.473.9-1.145 1.897-2.539 1.928-.023-.284-.045-.735 0-.904 1.064-.103 1.727-.646 2.543-1.017zm-.649-.667c-1.02.66-2.154 1.375-3.824 1.21-.351-.31-.485-1-.14-1.458.181.313.06.885.57.97.944.165 2.038-.579 2.73-.84.42-.713-.046-.976-.42-1.433-.782-.93-1.83-2.1-1.802-3.51.314-.224.346.346.391.45.404.96 1.424 2.175 2.174 3 .18.21.48.39.51.524.092.39-.254.854-.209 1.11zm-13.439-.675c-.314-.184-.393-.99-.768-1.01-.535-.03-.438 1.05-.436 1.68-.37-.33-.435-1.365-.164-1.89-.308-.15-.445.164-.618.284.22-1.59 2.34-.734 1.99.96zM4.713 5.995c-.685.756-.54 2.174-.459 3.188 1.244-.785 2.898.06 2.883 1.394.595-.016.223-.744.115-1.215-.353-1.528.592-3.187.041-4.59-1.064.084-1.939.52-2.578 1.215zm9.12 1.113c.307.562.404 1.148.84 1.57.195.19.574.424.387.95-.045.121-.365.391-.551.45-.674.195-2.254.03-1.721-.81.563.015 1.314.36 1.732-.045-.314-.524-.885-1.53-.674-2.13zm6.198-.013h.068c.33.668.6 1.375 1.004 1.965-.27.628-2.053 1.19-2.023.057.39-.17 1.05-.035 1.395-.25-.193-.556-.48-1.006-.434-1.771zm-6.927-1.617c-1.422-.33-2.131.592-2.56 1.553-.384-.094-.231-.615-.135-.883.255-.701 1.28-1.633 2.119-1.506.359.057.848.386.576.834zM9.642 1.593c-1.56.44-3.56 1.574-4.2 2.974.495-.07.84-.321 1.33-.351.186-.016.428.074.641.015.424-.104.78-1.065 1.102-1.41.31-.345.685-.496.94-.81.167-.09.409-.074.42-.33-.073-.075-.15-.135-.232-.105v.017z"/></svg>Jenkins</li><li style="--c:#2088FF"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></svg>GitHub Actions</li><li style="--c:#F05032"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></svg>Git</li></ul></div>
+          <div><h4>Bas niveau</h4><ul><li style="--c:#0091BD"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5.419 8.534h1.614v6.911H5.419v-.72c-.71.822-1.573.933-2.07.933C1.218 15.658 0 13.882 0 11.985c0-2.253 1.542-3.633 3.37-3.633.507 0 1.4.132 2.049.984zm-3.765 3.491c0 1.198.751 2.202 1.918 2.202 1.015 0 1.959-.74 1.959-2.181 0-1.512-.934-2.233-1.959-2.233-1.167-.01-1.918.974-1.918 2.212zm7.297-3.49h1.613v.618a3 3 0 0 1 .67-.578c.314-.183.619-.233.984-.233.396 0 .822.06 1.269.324l-.66 1.462a1.432 1.432 0 0 0-.822-.244c-.345 0-.69.05-1.005.376-.446.477-.446 1.136-.446 1.593v3.582H8.94zm5.56 0h1.614v.639c.538-.66 1.177-.822 1.705-.822.72 0 1.4.345 1.786 1.015.579-.822 1.441-1.015 2.05-1.015.842 0 1.573.396 1.969 1.086.132.233.365.74.365 1.745v4.272h-1.614V11.65c0-.771-.08-1.086-.152-1.228-.101-.264-.345-.609-.923-.609-.396 0-.741.213-.954.508-.284.395-.315.984-.315 1.572v3.562H18.43V11.65c0-.771-.081-1.086-.152-1.228-.102-.264-.345-.609-.924-.609-.396 0-.74.213-.954.508-.284.395-.314.984-.314 1.572v3.562h-1.573z"/></svg>Assembleur ARM</li><li style="--c:#4EAA25"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.038,4.9l-7.577-4.498C13.009,0.134,12.505,0,12,0c-0.505,0-1.009,0.134-1.462,0.403L2.961,4.9 C2.057,5.437,1.5,6.429,1.5,7.503v8.995c0,1.073,0.557,2.066,1.462,2.603l7.577,4.497C10.991,23.866,11.495,24,12,24 c0.505,0,1.009-0.134,1.461-0.402l7.577-4.497c0.904-0.537,1.462-1.529,1.462-2.603V7.503C22.5,6.429,21.943,5.437,21.038,4.9z M15.17,18.946l0.013,0.646c0.001,0.078-0.05,0.167-0.111,0.198l-0.383,0.22c-0.061,0.031-0.111-0.007-0.112-0.085L14.57,19.29 c-0.328,0.136-0.66,0.169-0.872,0.084c-0.04-0.016-0.057-0.075-0.041-0.142l0.139-0.584c0.011-0.046,0.036-0.092,0.069-0.121 c0.012-0.011,0.024-0.02,0.036-0.026c0.022-0.011,0.043-0.014,0.062-0.006c0.229,0.077,0.521,0.041,0.802-0.101 c0.357-0.181,0.596-0.545,0.592-0.907c-0.003-0.328-0.181-0.465-0.613-0.468c-0.55,0.001-1.064-0.107-1.072-0.917 c-0.007-0.667,0.34-1.361,0.889-1.8l-0.007-0.652c-0.001-0.08,0.048-0.168,0.111-0.2l0.37-0.236 c0.061-0.031,0.111,0.007,0.112,0.087l0.006,0.653c0.273-0.109,0.511-0.138,0.726-0.088c0.047,0.012,0.067,0.076,0.048,0.151 l-0.144,0.578c-0.011,0.044-0.036,0.088-0.065,0.116c-0.012,0.012-0.025,0.021-0.038,0.028c-0.019,0.01-0.038,0.013-0.057,0.009 c-0.098-0.022-0.332-0.073-0.699,0.113c-0.385,0.195-0.52,0.53-0.517,0.778c0.003,0.297,0.155,0.387,0.681,0.396 c0.7,0.012,1.003,0.318,1.01,1.023C16.105,17.747,15.736,18.491,15.17,18.946z M19.143,17.859c0,0.06-0.008,0.116-0.058,0.145 l-1.916,1.164c-0.05,0.029-0.09,0.004-0.09-0.056v-0.494c0-0.06,0.037-0.093,0.087-0.122l1.887-1.129 c0.05-0.029,0.09-0.004,0.09,0.056V17.859z M20.459,6.797l-7.168,4.427c-0.894,0.523-1.553,1.109-1.553,2.187v8.833 c0,0.645,0.26,1.063,0.66,1.184c-0.131,0.023-0.264,0.039-0.398,0.039c-0.42,0-0.833-0.114-1.197-0.33L3.226,18.64 c-0.741-0.44-1.201-1.261-1.201-2.142V7.503c0-0.881,0.46-1.702,1.201-2.142l7.577-4.498c0.363-0.216,0.777-0.33,1.197-0.33 c0.419,0,0.833,0.114,1.197,0.33l7.577,4.498c0.624,0.371,1.046,1.013,1.164,1.732C21.686,6.557,21.12,6.411,20.459,6.797z"/></svg>Bash</li></ul></div>
+        </div>
+        <p class="more-k">Hors du code</p>
+        <div class="row">
+          <div class="k">100&nbsp;%</div>
+          <div><h3>Responsable comptable à la Junior ESIEE</h3><p>Je tiens les comptes de la junior-entreprise de l'école. J'ai fait passer la facturation à la facture électronique et formé l'équipe. Résultat à l'audit financier national des Junior-Entreprises : 100 %.</p></div>
+          <span></span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="vision" id="vision">
-    <div class="stick"><div class="wrap"><p id="vision-text">Le code n'est qu'un outil. Ce qui m'intéresse, c'est le produit : partir d'un vrai besoin, construire pour ceux qui s'en servent, et voir loin.</p></div></div>
-  </section>
-
-  <section class="block" id="apropos">
-    <div class="wrap about">
-      <h2 class="reveal">À propos</h2>
-      <div class="reveal">
-        <p>Je suis élève ingénieur en informatique et IA à l'ESIEE Paris, et développeur en alternance chez Société Générale depuis 2024. Avant cela, j'ai obtenu mon BTS informatique, major de promotion.</p>
-        <p>La technique ne m'intéresse pas pour elle-même : j'aime comprendre à quoi sert un produit, pour qui, et comment il peut grandir. C'est aussi pour ça que je tiens les comptes de la Junior ESIEE et que je suis les marchés financiers. Le reste du temps, je joue du piano et du violoncelle.</p>
-        <dl class="facts">
-          <dt>Basé à</dt><dd>Paris, France</dd>
-          <dt>Langues</dt><dd>Français (langue maternelle), anglais (B1, TOEIC en mars 2027)</dd>
-          <dt>Je cherche</dt><dd>Un stage de fin d'études à l'étranger, de 2 à 6 mois, entre mars et septembre 2027</dd>
-        </dl>
-      </div>
+  <section class="block" id="parcours">
+    <div class="wrap">
+      <h2 class="reveal">Parcours</h2>
+      <ol class="timeline reveal" aria-label="Parcours">
+        <li><span class="y">2022</span><b>BTS informatique</b>Major de promotion.</li>
+        <li><span class="y">2023</span><b>Stages chez Cyclife</b>Groupe EDF, en 2023 et 2024. La visite virtuelle de centrales nucléaires.</li>
+        <li><span class="y">2024</span><b>ESIEE Paris et Société Générale</b>Cycle ingénieur en informatique et IA, en alternance.</li>
+        <li><span class="y">2026</span><b>Junior ESIEE</b>Responsable comptable de la junior-entreprise de l'école.</li>
+        <li class="next"><span class="y">2027</span><b>Votre équipe ?</b>Stage de fin d'études à l'étranger, de 2 à 6 mois, dès mars.</li>
+      </ol>
     </div>
   </section>
 
   <section class="contact" id="contact">
     <div class="wrap">
       <h2 class="reveal">Parlons-en.</h2>
-      <p class="intro reveal">Un stage, une question sur mon travail ou simplement un bonjour : l'e-mail reste le moyen le plus rapide de me joindre.</p>
+      <p class="intro reveal">Un stage, une question sur mon travail ou simplement un bonjour : écrivez-moi, en français ou en anglais. L'e-mail reste le moyen le plus rapide de me joindre.</p>
       <div class="mail reveal">
         <a class="addr" href="mailto:ldebuchy.work@gmail.com">ldebuchy.work@gmail.com</a>
         <button class="btn small ghost" id="copy" type="button">Copier</button>
@@ -391,36 +520,395 @@
 <script src="assets/base.js"></script>
 <script>
 (() => {
-  const { reduced, company, params } = Base;
+  const { reduced, params } = Base;
   Base.theme(document.getElementById('theme'));
   Base.header();
   Base.reveal();
   Base.copy(document.getElementById('copy'), 'ldebuchy.work@gmail.com');
   Base.vision(document.getElementById('vision'), document.getElementById('vision-text'));
-  Base.pano(document.getElementById('pano'));
-  if (company) document.getElementById('hello').textContent = `Bonjour, équipe ${company}. Je suis Loïc.`;
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = (t) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-  /* Quirinus fait sa ronde (immobile si les animations sont réduites) */
-  const bot = document.getElementById('q-bot');
-  if (reduced) bot.setAttribute('transform', 'translate(430 155) rotate(90)');
-  else {
-    const m = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
-    m.setAttribute('dur', '16s'); m.setAttribute('repeatCount', 'indefinite'); m.setAttribute('rotate', 'auto');
-    m.setAttribute('path', document.getElementById('q-route').getAttribute('d'));
-    bot.append(m);
-  }
+  /* Quirinus : la vidéo ne tourne que visible, et jamais toute seule si les animations sont réduites */
+  const qv = document.getElementById('q-video');
+  if (reduced) qv.controls = true;
+  else new IntersectionObserver(([e]) => { e.isIntersecting ? qv.play().catch(() => {}) : qv.pause(); }, { threshold: 0.3 }).observe(qv);
 
-  /* Destination : l'entreprise (?for=), sinon la ville du fuseau horaire hors de France, sinon « votre équipe ». */
+  /* ---------- Moment signature : une opération sécurisée, au rythme du défilement ---------- */
+  (function signature() {
+    const box = document.getElementById('sg-scrolly'), svg = document.getElementById('sg-svg');
+    const steps = [...document.querySelectorAll('#sg-steps li')], bar = document.getElementById('sg-bar');
+    const mq = matchMedia('(max-width: 900px)');
+    let E = {}, cur = 0, running = false;
+
+    function layout(m) {
+      return m ? {
+        vb: '0 0 520 1105', phone: { x: 170, y: 10, w: 180, h: 330 }, phoneLab: null,
+        core: { cx: 260, cy: 600, r1: 60, rx2: 190, ry2: 118 }, coreLab: [260, 750],
+        fork: { sms: [170, 903], call: [350, 903], s: 56, labSide: 'below' }, forkLab: [260, 1002, 'middle'],
+        pA: 'M260 340 C 260 400, 260 440, 260 482', pB: 'M450 600 C 540 700, 540 800, 260 830',
+        bS: 'M260 830 C 260 858, 170 850, 170 875', bC: 'M260 830 C 260 858, 350 850, 350 875',
+        pR: 'M142 903 C -30 750, -30 320, 170 175'
+      } : {
+        vb: '0 -50 1100 515', phone: { x: 20, y: 40, w: 180, h: 330 }, phoneLab: [110, 402],
+        core: { cx: 550, cy: 185, r1: 68, rx2: 175, ry2: 118 }, coreLab: [550, 40],
+        fork: { sms: [930, 115], call: [930, 255], s: 60, labSide: 'right' }, forkLab: [840, 362, 'start'],
+        pA: 'M200 205 C 260 205, 320 185, 375 185', pB: 'M725 185 C 745 185, 760 185, 780 185',
+        bS: 'M780 185 C 830 185, 850 115, 900 115', bC: 'M780 185 C 830 185, 850 255, 900 255',
+        pR: 'M930 85 C 900 -60, 200 -60, 110 40'
+      };
+    }
+
+    function build() {
+      const L = layout(mq.matches), P = L.phone, C = L.core, F = L.fork;
+      let h = '';
+      // trajets : pointillés, puis la même ligne qui se trace quand le signal passe
+      for (const id of ['pA', 'pB', 'bS', 'bC', 'pR']) h += `<path class="trail" d="${L[id]}"/>`;
+      for (const id of ['pA', 'pB', 'bS', 'pR']) h += `<path class="litp" id="sg-${id}" pathLength="1" d="${L[id]}"/>`;
+      // les services de sécurité : un cœur, deux anneaux
+      const nodes = [{ x: C.cx, y: C.cy, r: 17, core: true }];
+      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + .3; nodes.push({ x: C.cx + Math.cos(a) * C.r1, y: C.cy + Math.sin(a) * C.r1 * .85, r: 7, a }); }
+      for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; nodes.push({ x: C.cx + Math.cos(a) * C.rx2, y: C.cy + Math.sin(a) * C.ry2, r: 5.5, a, outer: true }); }
+      const edges = [];
+      for (let i = 1; i <= 8; i++) edges.push([0, i]);
+      for (let i = 9; i < nodes.length; i++) {
+        let best = 1, bd = 1e9;
+        for (let j = 1; j <= 8; j++) { const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y); if (d < bd) { bd = d; best = j; } }
+        edges.push([best, i]);
+      }
+      edges.forEach(([a, b], k) => { h += `<line class="eg" id="sg-e${k}" x1="${nodes[a].x}" y1="${nodes[a].y}" x2="${nodes[b].x}" y2="${nodes[b].y}"/>`; });
+      nodes.forEach((n, k) => { h += `<circle class="nd" id="sg-n${k}" cx="${n.x}" cy="${n.y}" r="${n.r}"/>`; });
+      h += `<path class="lock" id="sg-lock" d="M${C.cx - 6} ${C.cy - 1} h12 v9 h-12 z M${C.cx - 4} ${C.cy - 1} v-4 a4 4 0 0 1 8 0 v4"/>`;
+      h += `<text x="${L.coreLab[0]}" y="${L.coreLab[1]}" text-anchor="middle">plus de 100 services de sécurité</text>`;
+      // le téléphone du client, avec ses trois écrans
+      const sx = P.x + 16, sw = P.w - 32, sy = P.y + 46;
+      h += `<rect class="ln fl" x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" rx="28"/>`;
+      h += `<rect class="bar" x="${P.x + P.w / 2 - 22}" y="${P.y + 14}" width="44" height="7" rx="3.5"/>`;
+      h += `<g class="scr-g" id="sg-s1"><text class="small" x="${sx}" y="${sy + 14}">Virement</text>`;
+      h += `<text class="amt" x="${sx}" y="${sy + 62}">250,00 €</text><text class="small" x="${sx}" y="${sy + 88}">vers Compte épargne</text>`;
+      h += `<rect class="bar" x="${sx}" y="${sy + 118}" width="${sw}" height="8" rx="4" style="opacity:.6"/><rect class="bar" x="${sx}" y="${sy + 136}" width="${sw * .7}" height="8" rx="4" style="opacity:.6"/>`;
+      h += `<rect class="btnr" id="sg-btn" x="${sx}" y="${P.y + P.h - 84}" width="${sw}" height="42" rx="13"/><text class="btnt" x="${P.x + P.w / 2}" y="${P.y + P.h - 58}" text-anchor="middle">Confirmer</text></g>`;
+      h += `<g class="scr-g" id="sg-s2" style="opacity:0"><text class="small" x="${sx}" y="${sy + 14}">Code de sécurité</text><text class="small" x="${sx}" y="${sy + 34}" style="fill:var(--ink)">reçu par SMS</text>`;
+      const dw = (sw - 5 * 5) / 6;
+      for (let i = 0; i < 6; i++) h += `<rect class="dg" x="${sx + i * (dw + 5)}" y="${sy + 58}" width="${dw}" height="34" rx="6"/><text class="dgt" id="sg-g${i}" x="${sx + i * (dw + 5) + dw / 2}" y="${sy + 81}" text-anchor="middle"></text>`;
+      h += `</g><g class="scr-g" id="sg-s3" style="opacity:0"><circle class="okc" cx="${P.x + P.w / 2}" cy="${P.y + 150}" r="32"/>`;
+      h += `<path d="M${P.x + P.w / 2 - 13} ${P.y + 150} l9 9 l17 -19" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+      h += `<text class="say" x="${P.x + P.w / 2}" y="${P.y + 214}" text-anchor="middle">Virement validé</text></g>`;
+      if (L.phoneLab) {
+        h += `<text x="${L.phoneLab[0]}" y="${L.phoneLab[1]}" text-anchor="middle">le client confirme</text>`;
+        h += `<text class="lab" x="${L.phoneLab[0]}" y="${L.phoneLab[1] + 24}" text-anchor="middle">un virement en ligne</text>`;
+      }
+      // le choix du canal : SMS ou appel vocal
+      const icon = (id, [cx, cy], glyph, label) => {
+        const s = F.s;
+        let g = `<g class="ic-g" id="${id}"><rect class="ic" x="${cx - s / 2}" y="${cy - s / 2}" width="${s}" height="${s}" rx="15"/>${glyph(cx, cy)}`;
+        g += F.labSide === 'right' ? `<text class="lab" x="${cx + s / 2 + 12}" y="${cy + 6}">${label}</text>` : `<text class="lab" x="${cx}" y="${cy + s / 2 + 26}" text-anchor="middle">${label}</text>`;
+        return g + '</g>';
+      };
+      h += icon('sg-sms', F.sms, (x, y) => `<path class="icp" d="M${x - 13} ${y - 10} h26 a4 4 0 0 1 4 4 v13 a4 4 0 0 1 -4 4 h-15 l-8 7 v-7 h-3 a4 4 0 0 1 -4 -4 v-13 a4 4 0 0 1 4 -4 z"/>`, 'SMS');
+      h += icon('sg-call', F.call, (x, y) => `<path class="icp" d="M${x - 11} ${y - 13} c-3 0 -5 3 -4 6 c3 11 10 18 21 21 c3 1 6 -1 6 -4 v-4 l-7 -3 l-3 3 c-4 -2 -7 -5 -9 -9 l3 -3 l-3 -7 z"/>`, 'appel vocal');
+      const [fx, fy, fa] = L.forkLab;
+      h += `<text x="${fx}" y="${fy}" text-anchor="${fa}">mon changement : le bon canal</text>`;
+      h += `<text class="num" id="sg-num" x="${fx}" y="${fy + 58}" text-anchor="${fa}">0 M</text>`;
+      h += `<text class="lab" x="${fx}" y="${fy + 86}" text-anchor="${fa}">clients, dans 4 applications</text>`;
+      // le signal qui voyage
+      h += `<circle class="halo" id="sg-halo" r="15" style="opacity:0"/><circle class="pk" id="sg-pk" r="7" style="opacity:0"/>`;
+
+      svg.setAttribute('viewBox', L.vb);
+      svg.innerHTML = h;
+      const $ = (id) => svg.querySelector('#' + id);
+      E = {
+        paths: { pA: $('sg-pA'), pB: $('sg-pB'), bS: $('sg-bS'), pR: $('sg-pR') },
+        nodes: nodes.map((n, k) => $('sg-n' + k)), edges: edges.map((e, k) => ({ el: $('sg-e' + k), a: e[0], b: e[1] })),
+        lock: $('sg-lock'),
+        s1: $('sg-s1'), s2: $('sg-s2'), s3: $('sg-s3'), btn: $('sg-btn'), digits: [...Array(6)].map((_, i) => $('sg-g' + i)),
+        sms: $('sg-sms'), num: $('sg-num'), pk: $('sg-pk'), halo: $('sg-halo')
+      };
+      E.len = {};
+      for (const k in E.paths) E.len[k] = E.paths[k].getTotalLength();
+      draw(reduced ? 1 : cur);
+    }
+
+    function draw(p) {
+      // 1. le client confirme
+      E.btn.classList.toggle('pressed', p > 0.07);
+      // trajets qui se tracent
+      const prog = { pA: seg(p, .10, .22), pB: seg(p, .50, .555), bS: seg(p, .555, .61), pR: ease(seg(p, .61, .76)) };
+      for (const k in prog) E.paths[k].style.strokeDashoffset = 1 - prog[k];
+      // 2. les services s'allument du cœur vers l'extérieur
+      const lit = ease(seg(p, .22, .46)) * E.nodes.length;
+      E.nodes.forEach((n, k) => n.classList.toggle('on', lit > k));
+      E.edges.forEach((e) => e.el.classList.toggle('on', lit > e.b));
+      E.lock.classList.toggle('on', lit > 0);
+      // 3. le canal choisi
+      E.sms.classList.toggle('on', p > .555);
+      // le signal
+      const leg = p >= .10 && p < .22 ? ['pA', seg(p, .10, .22)] : p >= .50 && p < .555 ? ['pB', seg(p, .50, .555)] : p >= .555 && p < .61 ? ['bS', seg(p, .555, .61)] : p >= .61 && p < .76 ? ['pR', ease(seg(p, .61, .76))] : null;
+      if (leg) {
+        const pt = E.paths[leg[0]].getPointAtLength(leg[1] * E.len[leg[0]]);
+        for (const c of [E.pk, E.halo]) { c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.style.opacity = ''; }
+      } else { E.pk.style.opacity = 0; E.halo.style.opacity = 0; }
+      // écrans du téléphone
+      const scr = p < .76 ? 1 : p < .87 ? 2 : 3;
+      E.s1.style.opacity = scr === 1 ? 1 : 0; E.s2.style.opacity = scr === 2 ? 1 : 0; E.s3.style.opacity = scr === 3 ? 1 : 0;
+      const nd = Math.floor(seg(p, .77, .85) * 6.99);
+      E.digits.forEach((d, i) => { d.textContent = i < nd ? '482913'[i] : ''; });
+      // 4. 12 millions de clients
+      const m = Math.round(ease(seg(p, .86, .96)) * 12);
+      E.num.textContent = `${m} M`; E.num.classList.toggle('idle', m === 0);
+      // étapes
+      const st = p < .22 ? 0 : p < .50 ? 1 : p < .87 ? 2 : 3;
+      steps.forEach((li, i) => { li.classList.toggle('on', i === st); li.classList.toggle('done', i < st); });
+      bar.style.width = `${p * 100}%`;
+    }
+
+    function progress() {
+      if (mq.matches) { const r = svg.getBoundingClientRect(); return clamp((innerHeight * 0.62 - r.top) / r.height); }
+      const r = box.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight));
+    }
+    function loop() {
+      if (!running) return;
+      const t = progress(); cur += (t - cur) * 0.14;
+      if (Math.abs(t - cur) < 0.0005) cur = t;
+      draw(cur); requestAnimationFrame(loop);
+    }
+    build();
+    mq.addEventListener('change', build);
+    if (reduced) return;
+    new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) requestAnimationFrame(loop); }).observe(box);
+  })();
+
+  /* ---------- Ma plateforme : un outil à côté du trafic, pour les développeurs ---------- */
+  (function devPlatform() {
+    const svg = document.getElementById('pf-svg'), cap = document.getElementById('pf-count');
+    const NS = 'http://www.w3.org/2000/svg';
+    const mq = matchMedia('(max-width: 900px)');
+    const ROLES = ['superviser', 'tester', 'appeler à la main', 'lire les logs filtrés'];
+    let E = {}, started = false, visible = false, raf = 0, t0 = 0, nextPulse = 0, pulse = null;
+    // ordre d'allumage des services, mélangé mais toujours le même
+    const order = Array.from({ length: 100 }, (_, i) => i);
+    { let s = 5; for (let i = 99; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [order[i], order[j]] = [order[j], order[i]]; } }
+    let rs = 3; const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+
+    function person(x, y) {
+      return `<circle class="pp" cx="${x}" cy="${y - 13}" r="8"/><path class="pp" d="M${x - 15} ${y + 13} a15 13 0 0 1 30 0"/>`;
+    }
+    function build() {
+      const m = mq.matches;
+      const L = m ? {
+        vb: '0 0 520 920', dev: [260, 60], devLab: [260, 122], node: { x: 200, y: 210, s: 120 }, nodeLab: [260, 368],
+        grid: { x: 130, y: 510, p: 26, s: 19 }, gridLab: [260, 800], roles: 'list'
+      } : {
+        vb: '0 0 1100 320', dev: [110, 150], devLab: [110, 212], node: { x: 330, y: 90, s: 120 }, nodeLab: [390, 244],
+        grid: { x: 760, y: 22, p: 26, s: 19 }, gridLab: [889, 306], roles: 'lines'
+      };
+      const N = L.node, G = L.grid, [dx, dy] = L.dev;
+      let h = '';
+      // les développeurs
+      h += person(dx - 30, dy + 6) + person(dx + 30, dy + 6) + person(dx, dy - 6);
+      h += `<text x="${L.devLab[0]}" y="${L.devLab[1]}" text-anchor="middle">les développeurs</text>`;
+      h += `<text class="lab" x="${L.devLab[0]}" y="${L.devLab[1] + 24}" text-anchor="middle">mon équipe et l'homologation</text>`;
+      // liens : développeurs vers plateforme, plateforme vers les services
+      const a = m ? `M${dx} ${dy + 104} L${dx} ${N.y}` : `M${dx + 58} ${dy} L${N.x} ${dy}`;
+      h += `<path class="trail" d="${a}"/><path class="litp" id="pf-a" pathLength="1" d="${a}"/>`;
+      const fan = [];
+      for (let i = 0; i < 4; i++) {
+        if (m) { const x = G.x + (1.5 + i * 2.33) * G.p, y0 = N.y + N.s + 48; fan.push(`M260 ${y0} C 260 ${y0 + 60}, ${x} ${G.y - 70}, ${x} ${G.y - 8}`); }
+        else { const y = G.y + (1.3 + i * 2.45) * G.p, x0 = N.x + N.s; fan.push(`M${x0} ${N.y + N.s / 2} C ${x0 + 120} ${N.y + N.s / 2}, ${G.x - 150} ${y}, ${G.x - 8} ${y}`); }
+      }
+      fan.forEach((d, i) => { h += `<path class="trail" d="${d}"/><path class="litp" id="pf-f${i}" pathLength="1" d="${d}"/>`; });
+      // ma plateforme : un nœud, pas une interface
+      h += `<rect class="pnode" id="pf-node" x="${N.x}" y="${N.y}" width="${N.s}" height="${N.s}" rx="26"/>`;
+      const cx = N.x + N.s / 2, cy = N.y + N.s / 2;
+      h += `<path class="pglyph" id="pf-glyph" d="M${cx - 38} ${cy} h16 l8 -22 l13 44 l10 -32 l6 10 h23"/>`;
+      h += `<text x="${L.nodeLab[0]}" y="${L.nodeLab[1]}" text-anchor="middle">ma plateforme, conçue seul</text>`;
+      // les rôles
+      if (L.roles === 'lines') ROLES.forEach((r, i) => { const y = G.y + (1.3 + i * 2.45) * G.p; h += `<text class="rl" id="pf-r${i}" x="${G.x - 18}" y="${i < 2 ? y - 9 : y + 20}" text-anchor="end">${r}</text>`; });
+      else ROLES.forEach((r, i) => { const x = 40 + (i % 2) * 240, y = 858 + Math.floor(i / 2) * 36; h += `<circle class="pm" id="pf-m${i}" cx="${x + 7}" cy="${y - 6}" r="6"/><text class="rl" id="pf-r${i}" x="${x + 24}" y="${y}">${r}</text>`; });
+      // les services
+      for (let k = 0; k < 100; k++) h += `<rect class="sq" id="pf-q${k}" x="${G.x + (k % 10) * G.p}" y="${G.y + Math.floor(k / 10) * G.p}" width="${G.s}" height="${G.s}" rx="4.5"/>`;
+      h += `<text class="lab" id="pf-n" x="${L.gridLab[0]}" y="${L.gridLab[1]}" text-anchor="middle">0 service de sécurité</text>`;
+      h += `<circle class="pk" id="pf-pk" r="6" style="opacity:0"/>`;
+      svg.setAttribute('viewBox', L.vb);
+      svg.innerHTML = h;
+      const $ = (id) => svg.querySelector('#' + id);
+      E = { a: $('pf-a'), fan: [0, 1, 2, 3].map((i) => $('pf-f' + i)), node: $('pf-node'), glyph: $('pf-glyph'),
+        roles: [0, 1, 2, 3].map((i) => $('pf-r' + i)), marks: [0, 1, 2, 3].map((i) => $('pf-m' + i)),
+        q: order.map((k) => $('pf-q' + k)), cells: Array.from({ length: 100 }, (_, k) => $('pf-q' + k)), n: $('pf-n'), pk: $('pf-pk'), m, G };
+      E.flen = E.fan.map((f) => f.getTotalLength());
+      show(reduced || !started ? (reduced ? 9 : 0) : 9);
+    }
+
+    // t en secondes depuis l'apparition : le lien, la plateforme, les rôles, puis les services
+    function show(t) {
+      E.a.style.strokeDashoffset = 1 - ease(seg(t, 0, .5));
+      E.node.classList.toggle('on', t > .45); E.glyph.classList.toggle('on', t > .45);
+      E.fan.forEach((f, i) => { f.style.strokeDashoffset = 1 - ease(seg(t, .6 + i * .15, 1.1 + i * .15)); });
+      E.roles.forEach((r, i) => { r.classList.toggle('on', t > 1 + i * .15); if (E.marks[i]) E.marks[i].classList.toggle('on', t > 1 + i * .15); });
+      const lit = Math.round(ease(seg(t, 1.1, 2.6)) * 100);
+      E.q.forEach((q, r) => q.classList.toggle('on', r < lit));
+      E.n.textContent = lit >= 100 ? '100+ services de sécurité' : `${lit} service${lit > 1 ? 's' : ''} de sécurité`;
+    }
+    // ensuite, de temps en temps, un appel part vers un service et revient
+    function tick(now) {
+      if (!visible) { raf = 0; return; }
+      const t = (now - t0) / 1000;
+      if (t < 2.8) show(t);
+      else {
+        if (!pulse && now > nextPulse) {
+          const i = Math.floor(rnd() * 4), G = E.G;
+          const col = E.m ? Math.min(9, Math.max(0, Math.round(1.5 + i * 2.33) + Math.floor(rnd() * 3) - 1)) : Math.floor(rnd() * 4);
+          const row = E.m ? Math.floor(rnd() * 4) : Math.min(9, Math.max(0, Math.round(1.3 + i * 2.45) + Math.floor(rnd() * 3) - 2));
+          pulse = { i, start: now, cell: E.cells[row * 10 + col] };
+        }
+        if (pulse) {
+          const u = (now - pulse.start) / 700;
+          if (u >= 1) { pulse.cell.classList.add('hit'); const c = pulse.cell; setTimeout(() => c.classList.remove('hit'), 650); E.pk.style.opacity = 0; pulse = null; nextPulse = now + 500 + rnd() * 700; }
+          else { const pt = E.fan[pulse.i].getPointAtLength(ease(u) * E.flen[pulse.i]); E.pk.setAttribute('cx', pt.x); E.pk.setAttribute('cy', pt.y); E.pk.style.opacity = 1; }
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    build();
+    mq.addEventListener('change', build);
+    if (reduced) return;
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !started) { started = true; t0 = performance.now(); }
+      if (visible && !raf) raf = requestAnimationFrame(tick);
+    }, { threshold: 0.35 }).observe(svg);
+  })();
+
+  /* ---------- Cyclife : un nuage de points 3D qui se numérise, puis tourne lentement ---------- */
+  (function cloud() {
+    const cv = document.getElementById('pc-cv'), ctx = cv.getContext('2d'), statusEl = document.getElementById('pc-status');
+    const small = matchMedia('(max-width: 900px)').matches;
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const A = [];
+    const add = (x, y, z, nx, ny, nz) => { if (small && rnd() > .55) return; const j = .035; A.push(x + (rnd() - .5) * j, y + (rnd() - .5) * j, z + (rnd() - .5) * j, nx, ny, nz); };
+    const rn = () => { const a = rnd() * 6.283, b = rnd() * 2 - 1, c = Math.sqrt(1 - b * b); return [Math.cos(a) * c, b, Math.sin(a) * c]; };
+    // formes de base, échantillonnées comme une surface scannée
+    const vcyl = (cx, cz, r, y0, y1, n) => { for (let i = 0; i < n; i++) { const a = rnd() * 6.283, c = Math.cos(a), s = Math.sin(a); add(cx + c * r, y0 + rnd() * (y1 - y0), cz + s * r, c, 0, s); } };
+    const dome = (cx, cy, cz, r, n) => { for (let i = 0; i < n; i++) { const a = rnd() * 6.283, u = rnd(), c = Math.sqrt(1 - u * u); add(cx + Math.cos(a) * c * r, cy + u * r, cz + Math.sin(a) * c * r, Math.cos(a) * c, u, Math.sin(a) * c); } };
+    const ring = (cx, cy, cz, r, n) => { for (let i = 0; i < n; i++) { const a = rnd() * 6.283, c = Math.cos(a), s = Math.sin(a); add(cx + c * r, cy, cz + s * r, c, 0, s); } };
+    const hcyl = (x0, x1, cy, cz, r, n) => { for (let i = 0; i < n; i++) { const a = rnd() * 6.283, c = Math.cos(a), s = Math.sin(a); add(x0 + rnd() * (x1 - x0), cy + c * r, cz + s * r, 0, c, s); } };
+    const disc = (x, cy, cz, r, n) => { for (let i = 0; i < n; i++) { const a = rnd() * 6.283, d = Math.sqrt(rnd()) * r; add(x, cy + Math.cos(a) * d, cz + Math.sin(a) * d, 1, 0, 0); } };
+    const plane = (ax, c, u0, u1, v0, v1, n) => { for (let i = 0; i < n; i++) { const u = u0 + rnd() * (u1 - u0), v = v0 + rnd() * (v1 - v0);
+      if (ax === 'y') add(u, c, v, 0, 1, 0); else if (ax === 'z') add(u, v, c, 0, 0, 1); else add(c, v, u, 1, 0, 0); } };
+    const line = (x0, y0, z0, x1, y1, z1, per) => { const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0, z1 - z0) * per); for (let i = 0; i < n; i++) { const t = rnd(), q = rn(); add(x0 + (x1 - x0) * t + q[0] * .06, y0 + (y1 - y0) * t + q[1] * .06, z0 + (z1 - z0) * t + q[2] * .06, q[0], q[1], q[2]); } };
+    const tube = (pts, r) => { for (let k = 0; k < pts.length - 1; k++) { const [x0, y0, z0] = pts[k], [x1, y1, z1] = pts[k + 1], L = Math.hypot(x1 - x0, y1 - y0, z1 - z0), n = Math.ceil(L * 70);
+      const ax = Math.abs(x1 - x0) > 1e-3 ? 0 : Math.abs(y1 - y0) > 1e-3 ? 1 : 2;
+      for (let i = 0; i < n; i++) { const t = rnd(), a = rnd() * 6.283, c = Math.cos(a), s = Math.sin(a), nn = ax === 0 ? [0, c, s] : ax === 1 ? [c, 0, s] : [c, s, 0];
+        add(x0 + (x1 - x0) * t + nn[0] * r, y0 + (y1 - y0) * t + nn[1] * r, z0 + (z1 - z0) * t + nn[2] * r, nn[0], nn[1], nn[2]); } } };
+
+    // le bâtiment
+    plane('y', 0, -12, 12, -7, 6, 3000);
+    plane('z', -7, -12, 12, 0, 10, 2600);
+    plane('x', -12, -7, 6, 0, 10, 1400);
+    for (const x of [-12, -6, 0, 6, 12]) { line(x - .18, 0, -6.85, x - .18, 10, -6.85, 30); line(x + .18, 0, -6.85, x + .18, 10, -6.85, 30); }
+    // la cuve du réacteur
+    vcyl(0, -1, 2.4, 0, 5.6, 4200); dome(0, 5.6, -1, 2.4, 1500);
+    for (const y of [1.2, 2.8, 4.4]) ring(0, y, -1, 2.55, 300);
+    ring(0, .25, -1, 2.75, 300);
+    // les générateurs de vapeur
+    for (const sx of [-6, 6]) {
+      vcyl(sx, -3.5, 1.15, .8, 7.2, 2000); dome(sx, 7.2, -3.5, 1.15, 500); ring(sx, 4.2, -3.5, 1.25, 160);
+      for (const [dx, dz] of [[-.8, -.8], [.8, -.8], [-.8, .8], [.8, .8]]) line(sx + dx, 0, -3.5 + dz, sx + dx, .8, -3.5 + dz, 40);
+    }
+    // les réservoirs
+    for (const sx of [-8.5, 8.5]) {
+      hcyl(sx - 2, sx + 2, 1.25, 3.4, .95, 1300); disc(sx - 2, 1.25, 3.4, .95, 140); disc(sx + 2, 1.25, 3.4, .95, 140);
+      for (const dx of [-1.3, 1.3]) line(sx + dx, 0, 3.4, sx + dx, .4, 3.4, 40);
+    }
+    // les pompes
+    for (const sx of [-3.8, 3.8]) { vcyl(sx, 2.2, .6, 0, 1.6, 450); dome(sx, 1.6, 2.2, .6, 120); }
+    // les tuyauteries
+    for (const m of [-1, 1]) {
+      tube([[1.8 * m, 3.6, -2.6], [5.3 * m, 3.6, -2.6]], .3);
+      tube([[6 * m, 1.0, -2.3], [6 * m, 1.0, 2.2], [4.4 * m, 1.0, 2.2]], .24);
+      tube([[3.2 * m, 1.0, 2.2], [1.2 * m, 1.0, 2.2], [1.2 * m, 1.0, 1.0]], .24);
+    }
+    tube([[-12, 8.1, -6.3], [12, 8.1, -6.3]], .2); tube([[-12, 8.7, -6.3], [12, 8.7, -6.3]], .14);
+    // la passerelle et son garde-corps
+    plane('y', 4.6, -12, 12, -7, -5.6, 1200);
+    line(-12, 5.15, -5.6, 12, 5.15, -5.6, 26); line(-12, 5.7, -5.6, 12, 5.7, -5.6, 26);
+    for (let x = -12; x <= 12; x += 1.5) line(x, 4.6, -5.6, x, 5.7, -5.6, 30);
+    for (let i = 0; i < 12; i++) { const y = (i + 1) * 4.6 / 12, x = 3.3 + i * .55; plane('y', y, x - .27, x + .27, -5.5, -4.75, 34); }
+    line(3, .4, -5.5, 9.6, 5.0, -5.5, 18); line(3, .4, -4.75, 9.6, 5.0, -4.75, 18);
+    // le pont roulant
+    line(-12, 9.4, -6.4, 12, 9.4, -6.4, 24); line(-12, 9.4, 5.2, 12, 9.4, 5.2, 24);
+    line(1.2, 9.2, -6.4, 1.2, 9.2, 5.2, 30); line(1.9, 9.2, -6.4, 1.9, 9.2, 5.2, 30);
+    plane('y', 9.0, 1.0, 2.1, -1.6, -.6, 120); line(1.55, 9.0, -1.1, 1.55, 8.6, -1.1, 60);
+    const centerY = 3.8, centerZ = -.5;
+    const N = A.length / 6, P = new Float32Array(A), scan = new Float32Array(N);
+    const SX = 3, SZ = 3.6;
+    for (let i = 0; i < N; i++) scan[i] = (Math.atan2(P[i * 6 + 2] - SZ, P[i * 6] - SX) + Math.PI) / (2 * Math.PI);
+    const COLS = ['#1B2765', '#25399C', '#3557D6', '#6886F3', '#A9BBFF', '#EEF2FF'];
+    const SX2 = new Float32Array(N), SY2 = new Float32Array(N), SZ2 = new Float32Array(N), B = new Uint8Array(N);
+
+    let W = 0, H = 0, dpr = 1, rev = reduced ? 1.1 : 0, t0 = 0, drag = 0, running = false, last = 0, clock = 0;
+    function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; }
+    function render() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#0B0D13'; ctx.fillRect(0, 0, W, H);
+      const done = rev >= 1.05;
+      const th = -.38 + (done ? Math.sin(clock * .00022) * .5 : 0) + drag, ph = .3 + (done ? Math.sin(clock * .00013) * .05 : 0);
+      const ct = Math.cos(th), st = Math.sin(th), cp = Math.cos(ph), sp = Math.sin(ph);
+      const vx = -cp * st, vy = -sp, vz = -cp * ct;
+      const D = 33, f = small ? W * 1.75 : Math.min(W * 1.12, H * 2.55), cx = W / 2, cy = H * .53, base = small ? .045 : .036;
+      for (let i = 0; i < N; i++) {
+        B[i] = 255;
+        if (scan[i] > rev) continue;
+        const o = i * 6, x = P[o], y = P[o + 1] - centerY, z = P[o + 2] - centerZ;
+        const x1 = x * ct - z * st, z1 = x * st + z * ct, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, d = D - z2;
+        if (d < 2) continue;
+        const k = f / d; SX2[i] = cx + x1 * k; SY2[i] = cy - y2 * k; SZ2[i] = Math.max(.75, Math.min(2.1, k * base));
+        const sh = Math.abs(P[o + 3] * vx + P[o + 4] * vy + P[o + 5] * vz);
+        const fog = Math.min(1, Math.max(0, (d - D + 5) / 15));
+        B[i] = rev - scan[i] < .025 && !done ? 6 : Math.min(5, ((.13 + .87 * Math.pow(sh, 1.2)) * (1 - .4 * fog) * 6) | 0);
+      }
+      for (let b = 0; b <= 6; b++) {
+        ctx.fillStyle = b === 6 ? '#FFFFFF' : COLS[b]; ctx.beginPath();
+        for (let i = 0; i < N; i++) if (B[i] === b) { const s = b === 6 ? SZ2[i] * 1.5 : SZ2[i]; ctx.rect(SX2[i] - s / 2, SY2[i] - s / 2, s, s); }
+        ctx.fill();
+      }
+      // la station du scanner, tant que la numérisation tourne
+      if (!done) {
+        const x = SX, y = 1.6 - centerY, z = SZ - centerZ, x1 = x * ct - z * st, z1 = x * st + z * ct, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, k = f / (D - z2);
+        const px = cx + x1 * k, py = cy - y2 * k, pulse = (clock % 1200) / 1200;
+        ctx.strokeStyle = `rgba(238, 242, 255, ${1 - pulse})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(px, py, 4 + pulse * 18, 0, 7); ctx.stroke();
+        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(px, py, 3.5, 0, 7); ctx.fill();
+      }
+      statusEl.textContent = done ? (small ? 'Nuage de points 3D' : 'Nuage de points 3D · glissez pour tourner autour') : `Numérisation 3D… ${Math.min(100, Math.round(rev / 1.05 * 100))} %`;
+    }
+    function frame(now) {
+      if (!running) return;
+      const dt = Math.min(now - (last || now), 50); last = now; clock += dt;
+      if (rev < 1.05) rev = Math.min(1.05, rev + dt / 4200);
+      render(); requestAnimationFrame(frame);
+    }
+    let dragging = false, lx = 0;
+    cv.addEventListener('pointerdown', (e) => { dragging = true; lx = e.clientX; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', (e) => { if (!dragging) return; drag += (e.clientX - lx) * .006; lx = e.clientX; if (!running) render(); });
+    const up = () => { dragging = false; };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    size(); render();
+    new ResizeObserver(() => { size(); render(); }).observe(cv);
+    if (reduced) return;
+    new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) { last = 0; requestAnimationFrame(frame); } }, { threshold: 0.3 }).observe(cv);
+  })();
+
+  /* ---------- Easter egg : la carte d'embarquement ---------- */
   const FR = { London: 'Londres', Brussels: 'Bruxelles', Montreal: 'Montréal', Vienna: 'Vienne', Lisbon: 'Lisbonne', Copenhagen: 'Copenhague', Warsaw: 'Varsovie', Singapore: 'Singapour', Athens: 'Athènes', Geneva: 'Genève', Seoul: 'Séoul', New_York: 'New York', Los_Angeles: 'Los Angeles', Hong_Kong: 'Hong Kong', Dubai: 'Dubaï' };
   const tz = params.get('tz') || Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   const key = tz.split('/').pop();
   const city = (!tz.startsWith('Europe/Paris') && key && /^[A-Za-z_]+$/.test(key)) ? (FR[key] || key.replace(/_/g, ' ')) : '';
-  const finalText = company || city || 'Votre équipe ?';
-  document.getElementById('stub-dest').textContent = company ? `${company} ?` : city ? `Votre équipe, à ${city} ?` : 'Votre équipe ?';
+  const finalText = city || 'Votre équipe ?';
+  document.getElementById('stub-dest').textContent = city ? `Votre équipe, à ${city} ?` : 'Votre équipe ?';
   document.getElementById('dest-sr').textContent = finalText;
   if (!city) document.getElementById('tz-note').hidden = true;
 
-  /* Volets de la destination */
   const N = Math.max(finalText.length, 9);
   const norm = (s) => s.toUpperCase().slice(0, N).padEnd(N, ' ');
   const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÉÈ';
@@ -444,8 +932,6 @@
     for (const c of ['Londres', 'Montréal', 'Singapour']) { if (id !== run) return; await show(c, id); await wait(450); }
     if (id === run) await show(finalText, id);
   }
-
-  /* Ouverture : l'avion du pied de page, ou le mot « voyage » tapé n'importe où */
   const dlg = document.getElementById('boarding');
   const open = () => { if (!dlg.open) { dlg.showModal(); spin(); } };
   document.getElementById('egg').addEventListener('click', open);
@@ -459,14 +945,12 @@
     if (typed === 'voyage') open();
   });
   if (params.has('egg')) open();
-
-  /* Code-barres décoratif */
   (function barcode() {
     const svg = document.getElementById('barcode');
     let x = 0, s = '';
-    const seed = 'LOICDEBUCHY2027';
+    const seedTxt = 'LOICDEBUCHY2027';
     for (let i = 0; x < 196; i++) {
-      const c = seed.charCodeAt(i % seed.length) * (i + 7);
+      const c = seedTxt.charCodeAt(i % seedTxt.length) * (i + 7);
       const w = 1 + (c % 3), gap = 1 + ((c >> 2) % 3);
       s += `<rect x="${x}" y="0" width="${w}" height="46" fill="#1A1B1F"/>`; x += w + gap;
     }
